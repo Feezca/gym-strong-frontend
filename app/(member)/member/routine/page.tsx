@@ -14,11 +14,11 @@ export default function MemberRoutinePage() {
 
   return (
     <div className="p-4 space-y-4">
-      <Card className="border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50">
+      <Card className="border-primary bg-gradient-to-br from-primary to-teal-50">
         <CardContent className="p-6">
-          <h2 className="text-2xl font-bold text-emerald-900 mb-2">Rutina de Fuerza A</h2>
-          <p className="text-emerald-700">Día 1 - Push</p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-emerald-800">
+          <h2 className="text-2xl font-bold text-primary mb-2">Rutina de Fuerza A</h2>
+          <p className="text-primary">Día 1 - Push</p>
+          <div className="flex items-center gap-4 mt-4 text-sm text-primary">
             <span className="flex items-center gap-1">
               <Dumbbell className="h-4 w-4" />4 ejercicios
             </span>
@@ -32,17 +32,17 @@ export default function MemberRoutinePage() {
 
       <div className="space-y-3">
         {exercises.map((exercise, index) => (
-          <Card key={exercise.id} className={`border-neutral-200 ${exercise.completed ? "opacity-60" : ""}`}>
+          <Card key={exercise.id} className={`border-primary-foreground ${exercise.completed ? "opacity-60" : ""}`}>
             <CardHeader className="pb-3">
               <div className="flex items-start gap-3">
                 <Checkbox checked={exercise.completed} className="mt-1" />
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-base text-neutral-900">
+                    <CardTitle className="text-base text-primary-foreground">
                       {index + 1}. {exercise.name}
                     </CardTitle>
                   </div>
-                  <div className="flex items-center gap-4 mt-2 text-sm text-neutral-600">
+                  <div className="flex items-center gap-4 mt-2 text-sm text-primary-foreground">
                     <span className="flex items-center gap-1">
                       <Repeat className="h-4 w-4" />
                       {exercise.sets} series
@@ -60,7 +60,7 @@ export default function MemberRoutinePage() {
         ))}
       </div>
 
-      <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white h-12">Completar Entrenamiento</Button>
+      <Button className="w-full bg-accent hover:bg-primary primary-foreground h-12">Completar Entrenamiento</Button>
     </div>
   )
 }

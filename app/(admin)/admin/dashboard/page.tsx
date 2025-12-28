@@ -9,8 +9,8 @@ export default function AdminDashboard() {
       value: "247",
       change: "+12%",
       icon: Users,
-      color: "text-emerald-600",
-      bgColor: "bg-emerald-50",
+      color: "text-primary",
+      bgColor: "bg-primary",
     },
     {
       title: "Ingresos del Mes",
@@ -41,25 +41,25 @@ export default function AdminDashboard() {
   return (
     <div className="p-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-neutral-900">Dashboard</h1>
-        <p className="text-neutral-600 mt-2">Resumen general del gimnasio</p>
+        <h1 className="text-3xl font-bold text-primary-foreground">Dashboard</h1>
+        <p className="text-primary-foreground mt-2">Resumen general del gimnasio</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {stats.map((stat) => {
           const Icon = stat.icon
           return (
-            <Card key={stat.title} className="border-neutral-200">
+            <Card key={stat.title} className="border-primary-foreground">
               <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-sm font-medium text-neutral-600">{stat.title}</CardTitle>
-                <div className={`${stat.bgColor} p-2 rounded-lg`}>
-                  <Icon className={`h-4 w-4 ${stat.color}`} />
+                <CardTitle className="text-sm font-medium text-primary-foreground">{stat.title}</CardTitle>
+                <div className={`bg-primary-foreground p-2 rounded-lg`}>
+                  <Icon className={`h-4 w-4 text-primary`} />
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-neutral-900">{stat.value}</div>
-                <p className="text-xs text-neutral-600 mt-1">
-                  <span className={stat.change.startsWith("+") ? "text-emerald-600" : "text-red-600"}>
+                <div className="text-3xl font-bold text-primary-foreground">{stat.value}</div>
+                <p className="text-xs text-primary-foreground mt-1">
+                  <span className={stat.change.startsWith("+") ? "text-primary" : "text-red-600"}>
                     {stat.change}
                   </span>{" "}
                   vs mes anterior
@@ -71,20 +71,20 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
-        <Card className="border-neutral-200">
+        <Card className="border-primary-foreground">
           <CardHeader>
-            <CardTitle className="text-neutral-900">Nuevos Socios</CardTitle>
+            <CardTitle className="text-primary-foreground">Nuevos Socios</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               {[1, 2, 3, 4].map((i) => (
                 <div key={i} className="flex items-center gap-4">
-                  <div className="h-10 w-10 rounded-full bg-emerald-100 flex items-center justify-center">
-                    <Users className="h-5 w-5 text-emerald-600" />
+                  <div className="h-10 w-10 rounded-full bg-accentflex items-center justify-center">
+                    <Users className="h-5 w-5 text-primary" />
                   </div>
                   <div className="flex-1">
-                    <p className="font-medium text-neutral-900">Miembro {i}</p>
-                    <p className="text-sm text-neutral-600">Se unió hace {i} días</p>
+                    <p className="font-medium text-primary-foreground">Miembro {i}</p>
+                    <p className="text-sm text-primary-foreground">Se unió hace {i} días</p>
                   </div>
                 </div>
               ))}
@@ -92,9 +92,9 @@ export default function AdminDashboard() {
           </CardContent>
         </Card>
 
-        <Card className="border-neutral-200">
+        <Card className="border-primary-foreground">
           <CardHeader>
-            <CardTitle className="text-neutral-900">Últimos Pagos</CardTitle>
+            <CardTitle className="text-primary-foreground">Últimos Pagos</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -102,14 +102,14 @@ export default function AdminDashboard() {
                 <div key={i} className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <div className="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
-                      <CreditCard className="h-5 w-5 text-blue-600" />
+                      <CreditCard className="h-5 w-5 text-accent" />
                     </div>
                     <div>
-                      <p className="font-medium text-neutral-900">Pago {i}</p>
-                      <p className="text-sm text-neutral-600">Hace {i} horas</p>
+                      <p className="font-medium text-primary-foreground">Pago {i}</p>
+                      <p className="text-sm text-primary-foreground">Hace {i} horas</p>
                     </div>
                   </div>
-                  <span className="font-semibold text-emerald-600">$120</span>
+                  <span className="font-semibold text-primary">$120</span>
                 </div>
               ))}
             </div>

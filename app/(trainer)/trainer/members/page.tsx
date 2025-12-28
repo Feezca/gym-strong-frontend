@@ -13,34 +13,34 @@ export default function TrainerMembersPage() {
   return (
     <div className="p-4 space-y-4">
       <div>
-        <h2 className="text-2xl font-bold text-neutral-900">Mis Socios</h2>
-        <p className="text-neutral-600 mt-1">Gestiona tus clientes asignados</p>
+        <h2 className="text-2xl font-bold text-primary-foreground">Mis Socios</h2>
+        <p className="text-primary-foreground mt-1">Gestiona tus clientes asignados</p>
       </div>
 
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-neutral-400" />
-        <Input placeholder="Buscar socios..." className="pl-10 border-neutral-200 h-12" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-primary-foreground" />
+        <Input placeholder="Buscar socios..." className="pl-10 border-primary-foreground h-12" />
       </div>
 
       <div className="space-y-3">
         {members.map((member) => (
-          <Card key={member.id} className="border-neutral-200">
+          <Card key={member.id} className="border-primary-foreground">
             <CardContent className="p-4">
               <div className="flex items-center gap-3 mb-3">
-                <div className="h-12 w-12 rounded-full bg-emerald-100 flex items-center justify-center">
-                  <span className="text-lg font-semibold text-emerald-600">{member.name.charAt(0)}</span>
+                <div className="h-12 w-12 rounded-full bg-accentflex items-center justify-center">
+                  <span className="text-lg font-semibold text-primary">{member.name.charAt(0)}</span>
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-neutral-900">{member.name}</h3>
-                  <p className="text-xs text-neutral-600">Último entreno: {member.lastWorkout}</p>
+                  <h3 className="font-semibold text-primary-foreground">{member.name}</h3>
+                  <p className="text-xs text-primary-foreground">Último entreno: {member.lastWorkout}</p>
                 </div>
               </div>
               <div className="space-y-2 text-sm">
-                <div className="flex items-center gap-2 text-neutral-600">
+                <div className="flex items-center gap-2 text-primary-foreground">
                   <Mail className="h-4 w-4" />
                   <span>{member.email}</span>
                 </div>
-                <div className="flex items-center gap-2 text-neutral-600">
+                <div className="flex items-center gap-2 text-primary-foreground">
                   <Phone className="h-4 w-4" />
                   <span>{member.phone}</span>
                 </div>

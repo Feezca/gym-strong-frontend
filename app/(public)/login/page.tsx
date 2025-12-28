@@ -21,21 +21,21 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 to-teal-50 p-4">
-      <Card className="w-full max-w-md border-emerald-200">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary to-teal-50 p-4">
+      <Card className="w-full max-w-md border-primary">
         <CardHeader className="space-y-2 text-center">
           <div className="flex justify-center mb-4">
-            <div className="rounded-full bg-emerald-600 p-3">
-              <Dumbbell className="h-8 w-8 text-white" />
+            <div className="rounded-full bg-accent p-3">
+              <Dumbbell className="h-8 w-8 primary-foreground" />
             </div>
           </div>
-          <CardTitle className="text-3xl font-bold text-emerald-900">GymFlow</CardTitle>
-          <CardDescription className="text-emerald-700">Ingresa a tu cuenta para continuar</CardDescription>
+          <CardTitle className="text-3xl font-bold text-primary">GymFlow</CardTitle>
+          <CardDescription className="text-primary">Ingresa a tu cuenta para continuar</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-emerald-900">
+              <Label htmlFor="email" className="text-primary">
                 Email
               </Label>
               <Input
@@ -45,11 +45,11 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="border-emerald-200 focus:border-emerald-500 focus:ring-emerald-500"
+                className="border-primary focus:border-primary0 focus:ring-primary0"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password" className="text-emerald-900">
+              <Label htmlFor="password" className="text-primary">
                 Contraseña
               </Label>
               <Input
@@ -59,10 +59,10 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="border-emerald-200 focus:border-emerald-500 focus:ring-emerald-500"
+                className="border-primary focus:border-primary0 focus:ring-primary0"
               />
             </div>
-            <Button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700 text-white">
+            <Button type="submit" className="w-full bg-accent hover:bg-primary primary-foreground">
               Iniciar Sesión
             </Button>
           </form>

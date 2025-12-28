@@ -25,53 +25,53 @@ export default function PaymentsPage() {
     <div className="p-8">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-neutral-900">Pagos</h1>
-          <p className="text-neutral-600 mt-2">Gestiona los pagos de membresías</p>
+          <h1 className="text-3xl font-bold text-primary-foreground">Pagos</h1>
+          <p className="text-primary-foreground mt-2">Gestiona los pagos de membresías</p>
         </div>
-        <Button variant="outline" className="border-emerald-200 text-emerald-700 bg-transparent">
+        <Button variant="outline" className="border-primary text-primary bg-transparent">
           <Download className="h-4 w-4 mr-2" />
           Exportar
         </Button>
       </div>
 
-      <Card className="border-neutral-200">
+      <Card className="border-primary-foreground">
         <CardHeader>
-          <CardTitle className="text-neutral-900">Historial de Pagos</CardTitle>
+          <CardTitle className="text-primary-foreground">Historial de Pagos</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-neutral-200">
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-neutral-700">Socio</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-neutral-700">Monto</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-neutral-700">Fecha</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-neutral-700">Método</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-neutral-700">Estado</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-neutral-700">Acciones</th>
+                <tr className="border-b border-primary-foreground">
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary-foreground">Socio</th>
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary-foreground">Monto</th>
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary-foreground">Fecha</th>
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary-foreground">Método</th>
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary-foreground">Estado</th>
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary-foreground">Acciones</th>
                 </tr>
               </thead>
               <tbody>
                 {payments.map((payment) => {
                   const status = getStatusBadge(payment.status)
                   return (
-                    <tr key={payment.id} className="border-b border-neutral-100 hover:bg-neutral-50">
+                    <tr key={payment.id} className="border-b border-primary-foreground hover:bg-primary-foreground">
                       <td className="py-4 px-4">
-                        <span className="font-medium text-neutral-900">{payment.memberName}</span>
+                        <span className="font-medium text-primary-foreground">{payment.memberName}</span>
                       </td>
                       <td className="py-4 px-4">
-                        <span className="flex items-center gap-1 font-semibold text-emerald-600">
+                        <span className="flex items-center gap-1 font-semibold text-primary">
                           <DollarSign className="h-4 w-4" />
                           {payment.amount}
                         </span>
                       </td>
-                      <td className="py-4 px-4 text-neutral-700">{payment.date}</td>
-                      <td className="py-4 px-4 text-neutral-700">{payment.method}</td>
+                      <td className="py-4 px-4 text-primary-foreground">{payment.date}</td>
+                      <td className="py-4 px-4 text-primary-foreground">{payment.method}</td>
                       <td className="py-4 px-4">
                         <Badge variant={status.variant}>{status.label}</Badge>
                       </td>
                       <td className="py-4 px-4">
-                        <Button variant="ghost" size="sm" className="text-emerald-600 hover:text-emerald-700">
+                        <Button variant="ghost" size="sm" className="text-primary hover:text-primary">
                           Ver Detalle
                         </Button>
                       </td>
