@@ -8,9 +8,9 @@ export default function MemberLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex flex-col h-screen bg-primary-foreground">
+    <div className="flex flex-col h-screen bg-background text-foreground">
       {/* Mobile-first header */}
-      <header className="bg-gradient-to-r from-primary to-teal-600 primary-foreground p-4 shadow-md">
+      <header className="bg-gradient-to-r from-primary to-background primary-foreground p-4 shadow-md">
         <h1 className="text-xl font-bold">Mi Entrenamiento</h1>
       </header>
 
@@ -18,7 +18,7 @@ export default function MemberLayout({
       <main className="flex-1 overflow-auto pb-20">{children}</main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-primary-foreground shadow-lg">
+      <nav className="fixed bottom-0 left-0 right-0 bg-background shadow-lg">
         <div className="flex items-center justify-around py-2">
           <Link href="/member/routine" className="flex flex-col items-center gap-1 p-2 text-primary">
             <Home className="h-6 w-6" />

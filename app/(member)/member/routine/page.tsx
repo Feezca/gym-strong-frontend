@@ -14,7 +14,7 @@ export default function MemberRoutinePage() {
 
   return (
     <div className="p-4 space-y-4">
-      <Card className="border-primary bg-gradient-to-br from-primary to-teal-50">
+      <Card className="shadow-md ">
         <CardContent className="p-6">
           <h2 className="text-2xl font-bold text-primary mb-2">Rutina de Fuerza A</h2>
           <p className="text-primary">Día 1 - Push</p>
@@ -32,7 +32,7 @@ export default function MemberRoutinePage() {
 
       <div className="space-y-3">
         {exercises.map((exercise, index) => (
-          <Card key={exercise.id} className={`border-primary-foreground ${exercise.completed ? "opacity-60" : ""}`}>
+          <Card key={exercise.id} className={`${exercise.completed ? "opacity-60" : ""}`}>
             <CardHeader className="pb-3">
               <div className="flex items-start gap-3">
                 <Checkbox checked={exercise.completed} className="mt-1" />
@@ -60,7 +60,7 @@ export default function MemberRoutinePage() {
         ))}
       </div>
 
-      <Button className="w-full bg-accent hover:bg-primary primary-foreground h-12">Completar Entrenamiento</Button>
+      <Button className="w-full bg-primary hover:bg-primary/20 h-12">Completar Entrenamiento</Button>
     </div>
   )
 }

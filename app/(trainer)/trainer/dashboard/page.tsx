@@ -11,23 +11,23 @@ export default function TrainerDashboard() {
   return (
     <div className="p-4 space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-primary-foreground">Bienvenido, Entrenador</h2>
-        <p className="text-primary-foreground mt-1">Resumen de tus actividades</p>
+        <h2 className="text-2xl font-semibold text-primary-foreground">Bienvenido, Entrenador</h2>
+        <p className="text-muted-foreground mt-1">Resumen de tus actividades</p>
       </div>
 
       <div className="grid grid-cols-1 gap-4">
         {stats.map((stat) => {
           const Icon = stat.icon
           return (
-            <Card key={stat.title} className="border-primary-foreground">
+            <Card key={stat.title} >
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-primary-foreground mb-1">{stat.title}</p>
-                    <p className="text-3xl font-bold text-primary-foreground">{stat.value}</p>
+                    <p className="font-medium text-primary mb-1">{stat.title}</p>
+                    <p className="text-6xl font-bold text-primary">{stat.value}</p>
                   </div>
-                  <div className={`${stat.bgColor} p-4 rounded-xl`}>
-                    <Icon className={`h-8 w-8 ${stat.color}`} />
+                  <div className={`bg-background p-4 rounded-xl`}>
+                    <Icon className={`h-8 w-8 text-primary`} />
                   </div>
                 </div>
               </CardContent>
@@ -36,14 +36,14 @@ export default function TrainerDashboard() {
         })}
       </div>
 
-      <Card className="border-primary-foreground">
+      <Card >
         <CardHeader>
-          <CardTitle className="text-primary-foreground">Próximas Sesiones</CardTitle>
+          <CardTitle className="text-primary">Próximas Sesiones</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="flex items-center justify-between p-3 bg-primary-foreground rounded-lg">
+              <div key={i} className="flex items-center justify-between p-3 bg-background/50 rounded-lg">
                 <div className="flex items-center gap-3">
                   <div className="h-10 w-10 rounded-full bg-accentflex items-center justify-center">
                     <Users className="h-5 w-5 text-primary" />
@@ -53,7 +53,7 @@ export default function TrainerDashboard() {
                     <p className="text-sm text-primary-foreground">{10 + i}:00 AM</p>
                   </div>
                 </div>
-                <span className="text-xs font-medium text-primary bg-primary px-3 py-1 rounded-full">
+                <span className="text-xs font-semibold text-background bg-primary px-3 py-1 rounded-full">
                   En {i}h
                 </span>
               </div>

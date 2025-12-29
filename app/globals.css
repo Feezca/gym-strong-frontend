@@ -10,21 +10,21 @@
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.12 0 0);
 
-  --primary: oklch(0.62 0.25 27); /* rojo energético */
+  --primary: oklch(68.54% 0.207 41.787); /* rojo energético */
   --primary-foreground: oklch(0.99 0 0);
 
-  --accent: oklch(0.68 0.22 55); /* naranja */
+  --accent: oklch(73.744% 0.15484 51.403); /* naranja */
   --accent-foreground: oklch(0.12 0 0);
 
   --secondary: oklch(0.94 0 0);
   --secondary-foreground: oklch(0.12 0 0);
 
   --muted: oklch(0.92 0 0);
-  --muted-foreground: oklch(0.45 0 0);
+  --muted-foreground: oklch(66.68% 0.017 269.90);
 
   --border: oklch(0.85 0 0);
   --input: oklch(0.85 0 0);
-  --ring: oklch(0.62 0.25 27);
+  --ring: oklch(68.54% 0.207 41.78);
 
   --destructive: oklch(0.55 0.25 27);
   --destructive-foreground: oklch(0.99 0 0);
@@ -33,45 +33,46 @@
 
   --sidebar: oklch(0.15 0 0);
   --sidebar-foreground: oklch(0.98 0 0);
-  --sidebar-primary: oklch(0.62 0.25 27);
+  --sidebar-primary: oklch(oklch(68.54% 0.207 41.78));
   --sidebar-primary-foreground: oklch(0.99 0 0);
 }
 
 
 .dark {
-  --background: oklch(0.12 0 0); /* negro carbón */
+  --background: oklch(22.28% 0.008 274.57); /* negro carbón */
   --foreground: oklch(0.98 0 0);
 
-  --card: oklch(0.16 0 0);
+  --card: oklch(26.78% 0.023 277.37);
   --card-foreground: oklch(0.98 0 0);
 
-  --primary: oklch(0.62 0.25 27); /* rojo */
+  --primary: oklch(68.54% 0.207 41.78); /* rojo */
   --primary-foreground: oklch(0.99 0 0);
 
-  --accent: oklch(0.68 0.22 55); /* naranja */
+  --accent: oklch(73.744% 0.15484 51.403); /* naranja */
   --accent-foreground: oklch(0.12 0 0);
-
-  --secondary: oklch(0.22 0 0);
+  
+  --secondary: oklch(26.78% 0.023 277.37);
   --secondary-foreground: oklch(0.98 0 0);
 
   --muted: oklch(0.22 0 0);
-  --muted-foreground: oklch(0.7 0 0);
+  --muted-foreground: oklch(66.68% 0.017 269.90);
 
   --border: oklch(0.25 0 0);
   --input: oklch(0.25 0 0);
-  --ring: oklch(0.62 0.25 27);
+  --ring: oklch(oklch(68.54% 0.207 41.78));
 
   --destructive: oklch(0.55 0.25 27);
   --destructive-foreground: oklch(0.99 0 0);
 
-  --sidebar: oklch(0.10 0 0);
+  --sidebar: oklch(26.78% 0.023 277.37);
   --sidebar-foreground: oklch(0.98 0 0);
-  --sidebar-primary: oklch(0.62 0.25 27);
+  --sidebar-primary: oklch(oklch(68.54% 0.207 41.78));
   --sidebar-primary-foreground: oklch(0.99 0 0);
 }
 
 
-@theme inline {
+@theme inline {  
+  --font-montserrat: 'Montserrat', 'Montserrat Fallback';
   --font-sans: "Geist", "Geist Fallback";
   --font-mono: "Geist Mono", "Geist Mono Fallback";
   --color-background: var(--background);

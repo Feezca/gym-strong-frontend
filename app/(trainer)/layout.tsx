@@ -18,7 +18,7 @@ export default function TrainerLayout({
       <main className="flex-1 overflow-auto pb-20">{children}</main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-primary-foreground shadow-lg">
+      <nav className="fixed bottom-0 left-0 right-0 bg-background shadow-lg text-primary">
         <div className="flex items-center justify-around py-2">
           <Link href="/trainer/dashboard" className="flex flex-col items-center gap-1 p-2 text-primary">
             <Home className="h-6 w-6" />

@@ -23,14 +23,14 @@ export default function AdminLayout({
   return (
     <div className="flex h-screen bg-background text-foreground">
       {/* Sidebar */}
-      <aside className="w-64 bg-sidebar text-sidebar-primary-foreground flex flex-col border-r border-accent">
-        <div className="p-6 border-b border-accent">
+      <aside className="w-64 bg-sidebar text-sidebar-primary-foreground flex flex-col">
+        <div className="p-8 ">
           <h1 className="text-2xl text-accent font-bold tracking-tight">
             GymFlow Admin
           </h1>
         </div>
 
-        <nav className="flex-1 p-4 space-y-1">
+        <nav className="flex-1 space-y-1">
           {navItems.map((item) => {
             const Icon = item.icon
             return (
@@ -38,8 +38,8 @@ export default function AdminLayout({
                 key={item.href}
                 href={item.href}
                 className="
-                  flex items-center gap-3 px-4 py-3 rounded-lg
-                  text-accent
+                  flex items-center gap-3 px-4 py-3 
+                  text-muted-foreground
                   hover:bg-accent/20
                   hover:text-sidebar-foreground
                   transition-colors
@@ -52,7 +52,7 @@ export default function AdminLayout({
           })}
         </nav>
 
-        <div className="p-4 border-t border-accent">
+        <div className="p-4 ">
           <button
             className="
               flex items-center gap-3 px-4 py-3 rounded-lg w-full
@@ -63,7 +63,7 @@ export default function AdminLayout({
             "
           >
             <LogOut className="h-5 w-5" />
-            <span className="font-medium">Cerrar Sesión</span>
+            <span className="font-medium text-muted-foreground">Cerrar Sesión</span>
           </button>
         </div>
       </aside>

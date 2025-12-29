@@ -25,8 +25,8 @@ export default function PaymentsPage() {
     <div className="p-8">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-primary-foreground">Pagos</h1>
-          <p className="text-primary-foreground mt-2">Gestiona los pagos de membresías</p>
+          <h1 className="text-2xl font-semibold text-primary-foreground">Pagos</h1>
+          <p className="text-muted-foreground font-medium text-sm mt-2">Gestiona los pagos de membresías</p>
         </div>
         <Button variant="outline" className="border-primary text-primary bg-transparent">
           <Download className="h-4 w-4 mr-2" />
@@ -34,7 +34,7 @@ export default function PaymentsPage() {
         </Button>
       </div>
 
-      <Card className="border-primary-foreground">
+      <Card >
         <CardHeader>
           <CardTitle className="text-primary-foreground">Historial de Pagos</CardTitle>
         </CardHeader>
@@ -55,7 +55,7 @@ export default function PaymentsPage() {
                 {payments.map((payment) => {
                   const status = getStatusBadge(payment.status)
                   return (
-                    <tr key={payment.id} className="border-b border-primary-foreground hover:bg-primary-foreground">
+                    <tr key={payment.id} className="border-b border-primary-foreground hover:bg-muted-foreground/20 transition-colors">
                       <td className="py-4 px-4">
                         <span className="font-medium text-primary-foreground">{payment.memberName}</span>
                       </td>

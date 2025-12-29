@@ -9,47 +9,39 @@ export default function AdminDashboard() {
       value: "247",
       change: "+12%",
       icon: Users,
-      color: "text-primary",
-      bgColor: "bg-primary",
     },
     {
       title: "Ingresos del Mes",
       value: "$18,420",
       change: "+8%",
       icon: TrendingUp,
-      color: "text-blue-600",
-      bgColor: "bg-blue-50",
     },
     {
       title: "Pagos Pendientes",
       value: "23",
       change: "-5%",
       icon: CreditCard,
-      color: "text-amber-600",
-      bgColor: "bg-amber-50",
     },
     {
       title: "Productos Vendidos",
       value: "89",
       change: "+15%",
       icon: Package,
-      color: "text-purple-600",
-      bgColor: "bg-purple-50",
     },
   ]
 
   return (
     <div className="p-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-primary-foreground">Dashboard</h1>
-        <p className="text-primary-foreground mt-2">Resumen general del gimnasio</p>
+        <p className="text-2xl font-semibold text-primary-foreground">Dashboard</p>
+        <p className="text-muted-foreground font-medium text-sm mt-2">Reporte general del gimnasio</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {stats.map((stat) => {
           const Icon = stat.icon
           return (
-            <Card key={stat.title} className="border-primary-foreground">
+            <Card key={stat.title} >
               <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-sm font-medium text-primary-foreground">{stat.title}</CardTitle>
                 <div className={`bg-primary-foreground p-2 rounded-lg`}>
@@ -71,7 +63,7 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
-        <Card className="border-primary-foreground">
+        <Card >
           <CardHeader>
             <CardTitle className="text-primary-foreground">Nuevos Socios</CardTitle>
           </CardHeader>
@@ -92,7 +84,7 @@ export default function AdminDashboard() {
           </CardContent>
         </Card>
 
-        <Card className="border-primary-foreground">
+        <Card >
           <CardHeader>
             <CardTitle className="text-primary-foreground">Últimos Pagos</CardTitle>
           </CardHeader>

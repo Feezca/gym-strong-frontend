@@ -4,15 +4,20 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { Montserrat } from "next/font/google";
 
 const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const montserrat = Montserrat({
+    subsets: ["latin"],
+    variable: "--font-montserrat",
+    weight: ["300", "400", "500", "600", "700"],
+});
 
 export const metadata: Metadata = {
     title: "GymFlow - Gestión de Gimnasios",
     description:
         "Sistema de gestión para gimnasios con roles de Admin, Trainer y Member",
-    generator: "v0.app",
     icons: {
         icon: [
             {
@@ -38,8 +43,8 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="es" suppressHydrationWarning>
-            <body className={`font-sans antialiased`}>
+        <html lang="es"  suppressHydrationWarning>
+            <body className={`antialiased font-montserrat`}>
                 <ThemeProvider
                     attribute="class"
                     defaultTheme="dark"

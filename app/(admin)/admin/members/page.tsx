@@ -37,16 +37,16 @@ export default function MembersPage() {
     <div className="p-8">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-primary-foreground">Socios</h1>
-          <p className="text-primary-foreground mt-2">Gestiona los miembros del gimnasio</p>
+          <h1 className="text-2xl font-semibold text-primary-foreground">Socios</h1>
+          <p className="text-muted-foreground text-sm font-medium mt-2">Gestiona los miembros del gimnasio</p>
         </div>
-        <Button className="bg-accent hover:bg-primary primary-foreground">
+        <Button variant="outline" className="bg-primary hover:bg-primary/30">
           <Plus className="h-4 w-4 mr-2" />
           Agregar Socio
         </Button>
       </div>
 
-      <Card className="border-primary-foreground">
+      <Card >
         <CardHeader>
           <div className="flex items-center gap-4">
             <div className="relative flex-1 max-w-md">
@@ -60,10 +60,10 @@ export default function MembersPage() {
             {members.map((member) => (
               <div
                 key={member.id}
-                className="flex items-center justify-between p-4 border border-primary-foreground rounded-lg hover:bg-primary/20 transition-colors"
+                className="flex items-center justify-between p-4  rounded-lg hover:bg-muted-foreground/20 transition-colors"
               >
                 <div className="flex items-center gap-4">
-                  <div className="h-12 w-12 rounded-full bg-accentflex items-center justify-center">
+                  <div className="h-12 w-12 rounded-full bg-background/50 flex items-center justify-center">
                     <span className="text-lg font-semibold text-primary">{member.name.charAt(0)}</span>
                   </div>
                   <div>
@@ -81,7 +81,7 @@ export default function MembersPage() {
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <Badge variant={member.status === "active" ? "default" : "secondary"}>
+                  <Badge className={`${member.status=== "active" ? "text-background" : "text-primary"}`} variant={member.status === "active" ? "default" : "secondary"}>
                     {member.status === "active" ? "Activo" : "Inactivo"}
                   </Badge>
                   <span className="text-sm font-medium text-primary-foreground">{member.membershipType}</span>

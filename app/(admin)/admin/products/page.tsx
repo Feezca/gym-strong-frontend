@@ -23,8 +23,8 @@ export default function ProductsPage() {
     <div className="p-8">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-primary-foreground">Productos</h1>
-          <p className="text-primary-foreground mt-2">Gestiona suplementos y accesorios</p>
+          <h1 className="text-2xl font-semibold text-primary-foreground">Productos</h1>
+          <p className="text-muted-foreground font-medium text-sm mt-2">Gestiona suplementos y accesorios</p>
         </div>
         <Button variant={"default"}  >
           <Plus className="h-4 w-4 mr-2" />
@@ -34,7 +34,7 @@ export default function ProductsPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {products.map((product) => (
-          <Card key={product.id} className="border-primary-foreground hover:shadow-lg transition-shadow">
+          <Card key={product.id} className=" hover:shadow-lg transition-shadow">
             <CardHeader>
               <div className="flex items-start justify-between">
                 <div className="h-12 w-12 rounded-lg bg-accentflex items-center justify-center mb-4">
@@ -42,8 +42,8 @@ export default function ProductsPage() {
                 </div>
                 <Badge variant="outline">{product.category}</Badge>
               </div>
-              <CardTitle className="text-primary-foreground">{product.name}</CardTitle>
-              <p className="text-sm text-primary-foreground mt-1">{product.description}</p>
+              <CardTitle className="text-primary-foreground text-2xl font-bold">{product.name}</CardTitle>
+              <p className="text-sm text-primary-foreground font-medium mt-1">{product.description}</p>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
@@ -55,13 +55,13 @@ export default function ProductsPage() {
                 </div>
                 <div className="flex gap-2">
                   <Button
-                    variant="default"
+                    variant="outline"
                     size="sm"
-                    className="cursor-pointer flex-1"
+                    className="cursor-pointer text-primary flex-1"
                   >
                     Editar
                   </Button>
-                  <Button variant="outline" size="sm" className="flex-1 cursor-pointer ">
+                  <Button variant="link" size="sm" className="flex-1 cursor-pointer text-xs ">
                     Ver Detalles
                   </Button>
                 </div>

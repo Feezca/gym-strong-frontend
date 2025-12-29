@@ -13,8 +13,8 @@ export default function TrainerMembersPage() {
   return (
     <div className="p-4 space-y-4">
       <div>
-        <h2 className="text-2xl font-bold text-primary-foreground">Mis Socios</h2>
-        <p className="text-primary-foreground mt-1">Gestiona tus clientes asignados</p>
+        <h2 className="text-2xl font-semibold text-primary-foreground">Mis Socios</h2>
+        <p className="text-muted-foreground font-medium text-sm mt-1">Gestiona tus clientes asignados</p>
       </div>
 
       <div className="relative">
@@ -24,7 +24,7 @@ export default function TrainerMembersPage() {
 
       <div className="space-y-3">
         {members.map((member) => (
-          <Card key={member.id} className="border-primary-foreground">
+          <Card key={member.id} >
             <CardContent className="p-4">
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-12 w-12 rounded-full bg-accentflex items-center justify-center">

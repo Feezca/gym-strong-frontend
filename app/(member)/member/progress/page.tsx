@@ -13,12 +13,12 @@ export default function MemberProgressPage() {
   return (
     <div className="p-4 space-y-4">
       <div>
-        <h2 className="text-2xl font-bold text-primary-foreground">Mi Progreso</h2>
-        <p className="text-primary-foreground mt-1">Seguimiento de tu evolución</p>
+        <p className="text-2xl font-bold text-primary-foreground">Mi Progreso</p>
+        <p className="text-muted-foreground font-medium text-sm mt-1">Seguimiento de tu evolución</p>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <Card className="border-primary">
+        <Card >
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-2">
               <Weight className="h-4 w-4 text-primary" />
@@ -29,7 +29,7 @@ export default function MemberProgressPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-blue-200">
+        <Card >
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-2">
               <TrendingUp className="h-4 w-4 text-blue-600" />
@@ -41,7 +41,7 @@ export default function MemberProgressPage() {
         </Card>
       </div>
 
-      <Card className="border-primary-foreground">
+      <Card >
         <CardHeader>
           <CardTitle className="text-primary-foreground flex items-center gap-2">
             <Calendar className="h-5 w-5" />
@@ -51,7 +51,7 @@ export default function MemberProgressPage() {
         <CardContent>
           <div className="space-y-3">
             {progressData.map((record, index) => (
-              <div key={record.date} className="flex items-center justify-between p-3 bg-primary-foreground rounded-lg">
+              <div key={record.date} className="flex items-center justify-between p-3  rounded-lg">
                 <div>
                   <p className="font-medium text-primary-foreground">{record.date}</p>
                   <p className="text-xs text-primary-foreground mt-1">Semana {index + 1}</p>

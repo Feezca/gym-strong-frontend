@@ -1,0 +1,17 @@
+modulo admin:
+crud de clientes
+crud de productos
+dashboard de ventas / clientes promedio / productos / relación staff-cliente
+
+
+modulo staff:
+agregar cliente
+admin de rutinas
+comisión por venta de supl.
+ver market
+dashboard de seguimiento para clientes remotos
+
+modulo cliente: 
+ver rutinas
+ver horarios con cantidad de personas en local
+ver market

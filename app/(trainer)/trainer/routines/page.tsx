@@ -14,17 +14,17 @@ export default function TrainerRoutinesPage() {
     <div className="p-4 space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-primary-foreground">Rutinas</h2>
-          <p className="text-primary-foreground mt-1">Gestiona las rutinas asignadas</p>
+          <h2 className="text-2xl font-semibold text-primary-foreground">Rutinas</h2>
+          <p className="text-muted-foreground font-medium text-sm mt-1">Gestiona las rutinas asignadas</p>
         </div>
-        <Button size="sm" className="bg-accent hover:bg-primary primary-foreground">
-          <Plus className="h-4 w-4" />
+        <Button size="sm" className="bg-primary hover:bg-primary/20 ">
+          <Plus className="h-4 w-4 text-background" />
         </Button>
       </div>
 
       <div className="space-y-3">
         {routines.map((routine) => (
-          <Card key={routine.id} className="border-primary-foreground">
+          <Card key={routine.id}>
             <CardHeader className="pb-3">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
@@ -46,7 +46,7 @@ export default function TrainerRoutinesPage() {
               <Button
                 variant="outline"
                 size="sm"
-                className="w-full mt-3 border-primary text-primary hover:bg-primary bg-transparent"
+                className="w-full mt-3 border-2 border-primary text-primary hover:bg-primary bg-transparent"
               >
                 Ver Rutina
               </Button>
