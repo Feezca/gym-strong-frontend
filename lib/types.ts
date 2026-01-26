@@ -1,10 +1,10 @@
 // Shared types for the application
-
+export type Role = 'SUPERADMIN' | 'ADMIN' | 'TRAINER' | 'MEMBER'
 export interface User {
   id: string
   name: string
   email: string
-  role: "admin" | "trainer" | "member"
+  role: Role
   avatar?: string
 }
 
