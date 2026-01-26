@@ -37,7 +37,7 @@ export default function MembersPage() {
     <div className="p-8">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-semibold text-primary-foreground">Socios</h1>
+          <h1 className="text-2xl font-semibold text-primary">Socios</h1>
           <p className="text-muted-foreground text-sm font-medium mt-2">Gestiona los miembros del gimnasio</p>
         </div>
         <Button variant="outline" className="bg-primary hover:bg-primary/30">
@@ -50,7 +50,7 @@ export default function MembersPage() {
         <CardHeader>
           <div className="flex items-center gap-4">
             <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-primary-foreground" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-primary" />
               <Input placeholder="Buscar socios..." className="pl-10 border-primary-foreground" />
             </div>
           </div>
@@ -67,8 +67,8 @@ export default function MembersPage() {
                     <span className="text-lg font-semibold text-primary">{member.name.charAt(0)}</span>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-primary-foreground">{member.name}</h3>
-                    <div className="flex items-center gap-4 mt-1 text-sm text-primary-foreground">
+                    <h3 className="font-semibold text-primary/90">{member.name}</h3>
+                    <div className="flex items-center gap-4 mt-1 text-sm text-primary/50">
                       <span className="flex items-center gap-1">
                         <Mail className="h-3 w-3" />
                         {member.email}
@@ -84,7 +84,7 @@ export default function MembersPage() {
                   <Badge className={`${member.status=== "active" ? "text-background" : "text-primary"}`} variant={member.status === "active" ? "default" : "secondary"}>
                     {member.status === "active" ? "Activo" : "Inactivo"}
                   </Badge>
-                  <span className="text-sm font-medium text-primary-foreground">{member.membershipType}</span>
+                  <span className="text-sm font-medium text-primary/70">{member.membershipType}</span>
                   <Button
                     variant="outline"
                     size="sm"

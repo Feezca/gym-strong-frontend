@@ -23,7 +23,7 @@ export default function ProductsPage() {
     <div className="p-8">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-semibold text-primary-foreground">Productos</h1>
+          <h1 className="text-2xl font-semibold text-primary">Productos</h1>
           <p className="text-muted-foreground font-medium text-sm mt-2">Gestiona suplementos y accesorios</p>
         </div>
         <Button variant={"default"}  >
@@ -42,15 +42,15 @@ export default function ProductsPage() {
                 </div>
                 <Badge variant="outline">{product.category}</Badge>
               </div>
-              <CardTitle className="text-primary-foreground text-2xl font-bold">{product.name}</CardTitle>
-              <p className="text-sm text-primary-foreground font-medium mt-1">{product.description}</p>
+              <CardTitle className="text-primary text-2xl font-bold">{product.name}</CardTitle>
+              <p className="text-sm text-primary/70 font-medium mt-1">{product.description}</p>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-2xl font-bold text-primary">${product.price}</span>
-                  <span className="text-sm text-primary-foreground">
-                    Stock: <span className="font-semibold text-primary-foreground">{product.stock}</span>
+                  <span className="text-sm text-primary/70">
+                    Stock: <span className="font-semibold text-primary">{product.stock}</span>
                   </span>
                 </div>
                 <div className="flex gap-2">

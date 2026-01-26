@@ -31,10 +31,10 @@ export default function AdminSidebar() {
   }
 
   return (
-    <aside className="w-64 bg-sidebar flex flex-col border-r">
+    <aside className="w-64 bg-secondary flex flex-col border-r">
       {/* Header */}
       <div className="p-6 border-b">
-        <h1 className="text-2xl font-bold text-accent">
+        <h1 className="text-2xl font-bold text-primary">
           GymFlow
         </h1>
         <p className="text-xs text-muted-foreground mt-1">
@@ -55,8 +55,8 @@ export default function AdminSidebar() {
               className={cn(
                 "flex items-center gap-3 px-4 py-3 rounded-md text-sm transition-colors",
                 active
-                  ? "bg-accent/20 text-accent"
-                  : "text-muted-foreground hover:bg-accent/10 hover:text-foreground"
+                  ? "bg-primary/20 text-accent"
+                  : "text-muted-foreground hover:bg-primary/10 hover:text-foreground"
               )}
             >
               <Icon className="h-5 w-5" />

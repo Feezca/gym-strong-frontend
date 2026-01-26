@@ -25,7 +25,7 @@ export default function PaymentsPage() {
     <div className="p-8">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-semibold text-primary-foreground">Pagos</h1>
+          <h1 className="text-2xl font-semibold text-primary">Pagos</h1>
           <p className="text-muted-foreground font-medium text-sm mt-2">Gestiona los pagos de membresías</p>
         </div>
         <Button variant="outline" className="border-primary text-primary bg-transparent">
@@ -36,19 +36,19 @@ export default function PaymentsPage() {
 
       <Card >
         <CardHeader>
-          <CardTitle className="text-primary-foreground">Historial de Pagos</CardTitle>
+          <CardTitle className="text-primary">Historial de Pagos</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-primary-foreground">
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary-foreground">Socio</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary-foreground">Monto</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary-foreground">Fecha</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary-foreground">Método</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary-foreground">Estado</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary-foreground">Acciones</th>
+                <tr className="border-b border-muted-foreground">
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary/60">Socio</th>
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary/60">Monto</th>
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary/60">Fecha</th>
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary/60">Método</th>
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary/60">Estado</th>
+                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary/60">Acciones</th>
                 </tr>
               </thead>
               <tbody>
@@ -57,7 +57,7 @@ export default function PaymentsPage() {
                   return (
                     <tr key={payment.id} className="border-b border-primary-foreground hover:bg-muted-foreground/20 transition-colors">
                       <td className="py-4 px-4">
-                        <span className="font-medium text-primary-foreground">{payment.memberName}</span>
+                        <span className="font-medium text-primary">{payment.memberName}</span>
                       </td>
                       <td className="py-4 px-4">
                         <span className="flex items-center gap-1 font-semibold text-primary">
@@ -65,8 +65,8 @@ export default function PaymentsPage() {
                           {payment.amount}
                         </span>
                       </td>
-                      <td className="py-4 px-4 text-primary-foreground">{payment.date}</td>
-                      <td className="py-4 px-4 text-primary-foreground">{payment.method}</td>
+                      <td className="py-4 px-4 text-primary">{payment.date}</td>
+                      <td className="py-4 px-4 text-primary">{payment.method}</td>
                       <td className="py-4 px-4">
                         <Badge variant={status.variant}>{status.label}</Badge>
                       </td>

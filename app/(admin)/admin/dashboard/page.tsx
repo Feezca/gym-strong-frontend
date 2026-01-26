@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Users, CreditCard, TrendingUp, Package } from "lucide-react"
 
@@ -33,7 +34,7 @@ export default function AdminDashboard() {
   return (
     <div className="p-8">
       <div className="mb-8">
-        <p className="text-2xl font-semibold text-primary-foreground">Dashboard</p>
+        <p className="text-2xl font-semibold text-primary">Dashboard</p>
         <p className="text-muted-foreground font-medium text-sm mt-2">Reporte general del gimnasio</p>
       </div>
 
@@ -43,17 +44,17 @@ export default function AdminDashboard() {
           return (
             <Card key={stat.title} >
               <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-sm font-medium text-primary-foreground">{stat.title}</CardTitle>
+                <CardTitle className="text-sm font-medium text-primary/50 hover:text-primary">{stat.title}</CardTitle>
                 <div className={`bg-primary-foreground p-2 rounded-lg`}>
                   <Icon className={`h-4 w-4 text-primary`} />
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-primary-foreground">{stat.value}</div>
-                <p className="text-xs text-primary-foreground mt-1">
-                  <span className={stat.change.startsWith("+") ? "text-primary" : "text-red-600"}>
+                <div className="text-3xl font-bold text-primary">{stat.value}</div>
+                <p className="text-sm text-primary/50 mt-1">
+                  <Badge variant={"outline"} className={stat.change.startsWith("+") ? "text-primary" : "text-red-600"}>
                     {stat.change}
-                  </span>{" "}
+                  </Badge>{" "}
                   vs mes anterior
                 </p>
               </CardContent>
@@ -65,18 +66,18 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
         <Card >
           <CardHeader>
-            <CardTitle className="text-primary-foreground">Nuevos Socios</CardTitle>
+            <CardTitle className="text-primary">Nuevos Socios</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               {[1, 2, 3, 4].map((i) => (
                 <div key={i} className="flex items-center gap-4">
-                  <div className="h-10 w-10 rounded-full bg-accentflex items-center justify-center">
+                  <div className="h-10 w-10 rounded-full border-2 border-primary flex items-center justify-center">
                     <Users className="h-5 w-5 text-primary" />
                   </div>
                   <div className="flex-1">
-                    <p className="font-medium text-primary-foreground">Miembro {i}</p>
-                    <p className="text-sm text-primary-foreground">Se unió hace {i} días</p>
+                    <p className="font-medium text-primary">Miembro {i}</p>
+                    <p className="text-sm text-accent/50">Se unió hace {i} días</p>
                   </div>
                 </div>
               ))}
@@ -86,19 +87,19 @@ export default function AdminDashboard() {
 
         <Card >
           <CardHeader>
-            <CardTitle className="text-primary-foreground">Últimos Pagos</CardTitle>
+            <CardTitle className="text-primary">Últimos Pagos</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               {[1, 2, 3, 4].map((i) => (
                 <div key={i} className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
-                      <CreditCard className="h-5 w-5 text-accent" />
+                    <div className="h-10 w-10 rounded-full border-2 border-primary  flex items-center justify-center">
+                      <CreditCard className="h-5 w-5 text-primary" />
                     </div>
                     <div>
-                      <p className="font-medium text-primary-foreground">Pago {i}</p>
-                      <p className="text-sm text-primary-foreground">Hace {i} horas</p>
+                      <p className="font-medium text-primary">Pago {i}</p>
+                      <p className="text-sm text-accent/50">Hace {i} horas</p>
                     </div>
                   </div>
                   <span className="font-semibold text-primary">$120</span>
