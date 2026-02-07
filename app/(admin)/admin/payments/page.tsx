@@ -2,6 +2,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { DollarSign, Download } from "lucide-react"
+import { ColumnDef } from "@/components/types-table"
+import PaymentsTable from "./table"
 
 export default function PaymentsPage() {
   // TODO: Fetch from API
@@ -12,14 +14,15 @@ export default function PaymentsPage() {
     { id: "4", memberName: "Ana Martínez", amount: 80, date: "2025-01-12", status: "pending", method: "Transferencia" },
   ]
 
-  const getStatusBadge = (status: string) => {
-    const variants = {
-      paid: { label: "Pagado", variant: "default" as const },
-      pending: { label: "Pendiente", variant: "secondary" as const },
-      overdue: { label: "Vencido", variant: "destructive" as const },
-    }
-    return variants[status as keyof typeof variants]
-  }
+  const columns: ColumnDef[]=[
+    { id: "id", accessor: "id", type: "hidden" },
+    { id: "memberName", header: "Socio", accessor: "memberName", type: "text" },
+    { id: "amount", header: "Monto", accessor: "amount", type: "text" },
+    { id: "date", header: "Fecha", accessor: "date", type: "text" },
+    { id: "method", header: "Método", accessor: "method", type: "text" },
+    { id: "status", header: "Estado", accessor: "status", type: "badge",
+      variant: { paid: "default", pending: "outline", overdue: "destructive" } },
+  ]
 
   return (
     <div className="p-8">
@@ -33,56 +36,7 @@ export default function PaymentsPage() {
           Exportar
         </Button>
       </div>
-
-      <Card >
-        <CardHeader>
-          <CardTitle className="text-primary">Historial de Pagos</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-muted-foreground">
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary/60">Socio</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary/60">Monto</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary/60">Fecha</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary/60">Método</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary/60">Estado</th>
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-primary/60">Acciones</th>
-                </tr>
-              </thead>
-              <tbody>
-                {payments.map((payment) => {
-                  const status = getStatusBadge(payment.status)
-                  return (
-                    <tr key={payment.id} className="border-b border-primary-foreground hover:bg-muted-foreground/20 transition-colors">
-                      <td className="py-4 px-4">
-                        <span className="font-medium text-primary">{payment.memberName}</span>
-                      </td>
-                      <td className="py-4 px-4">
-                        <span className="flex items-center gap-1 font-semibold text-primary">
-                          <DollarSign className="h-4 w-4" />
-                          {payment.amount}
-                        </span>
-                      </td>
-                      <td className="py-4 px-4 text-primary">{payment.date}</td>
-                      <td className="py-4 px-4 text-primary">{payment.method}</td>
-                      <td className="py-4 px-4">
-                        <Badge variant={status.variant}>{status.label}</Badge>
-                      </td>
-                      <td className="py-4 px-4">
-                        <Button variant="ghost" size="sm" className="text-primary hover:text-primary">
-                          Ver Detalle
-                        </Button>
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
-        </CardContent>
-      </Card>
+      <PaymentsTable columns={columns} data={payments} title="Historial de Pagos" />
     </div>
   )
 }

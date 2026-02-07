@@ -43,7 +43,7 @@ export const authOptions: NextAuthOptions = {
             email: user.email,
             name: user.name,
             role: user.role,
-            token: user.token, // JWT from Spring backend
+            token: user.accessToken, // JWT from Spring backend
           }
         } catch (error) {
           console.error('Auth error:', error)

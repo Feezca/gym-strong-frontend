@@ -42,26 +42,26 @@ export default function ProductsPage() {
                 </div>
                 <Badge variant="outline">{product.category}</Badge>
               </div>
-              <CardTitle className="text-primary text-2xl font-bold">{product.name}</CardTitle>
+              <CardTitle className="text-primary font-extrabold text-3xl">{product.name}</CardTitle>
               <p className="text-sm text-primary/70 font-medium mt-1">{product.description}</p>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-primary">${product.price}</span>
+                  <span className="text-2xl font-bold text-secondary-foreground">${product.price}</span>
                   <span className="text-sm text-primary/70">
                     Stock: <span className="font-semibold text-primary">{product.stock}</span>
                   </span>
                 </div>
                 <div className="flex gap-2">
                   <Button
-                    variant="outline"
+                    variant="default"
                     size="sm"
-                    className="cursor-pointer text-primary flex-1"
+                    className="cursor-pointer text-secondary flex-1 rounded-none"
                   >
                     Editar
                   </Button>
-                  <Button variant="link" size="sm" className="flex-1 cursor-pointer text-xs ">
+                  <Button variant="outline" size="sm" className="flex-1 rounded-none cursor-pointer text-xs ">
                     Ver Detalles
                   </Button>
                 </div>

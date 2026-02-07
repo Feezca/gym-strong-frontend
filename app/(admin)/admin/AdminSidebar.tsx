@@ -9,6 +9,8 @@ import {
   Package,
   LayoutDashboard,
   LogOut,
+  Dumbbell,
+  BookUser,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useUser } from "@/contexts/UserContext"
@@ -17,6 +19,7 @@ import { post } from "@/app/base/lib/client/base"
 const navItems = [
   { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/members", label: "Socios", icon: Users },
+  { href: "/admin/staff", label: "Staff", icon: BookUser },
   { href: "/admin/payments", label: "Pagos", icon: CreditCard },
   { href: "/admin/products", label: "Productos", icon: Package },
 ]
@@ -34,12 +37,11 @@ export default function AdminSidebar() {
     <aside className="w-64 bg-secondary flex flex-col border-r">
       {/* Header */}
       <div className="p-6 border-b">
-        <h1 className="text-2xl font-bold text-primary">
-          GymFlow
-        </h1>
+        <p className="text-2xl font-bold text-primary flex items-center">
+          <Dumbbell className="mr-2 " /><span>GymFlow</span> 
+        </p>
         <p className="text-xs text-muted-foreground mt-1">
-          {/* Admin · {user.email} */}
-          admin
+         Admin Panel v1.0 
         </p>
       </div>
 
@@ -53,7 +55,7 @@ export default function AdminSidebar() {
               key={href}
               href={href}
               className={cn(
-                "flex items-center gap-3 px-4 py-3 rounded-md text-sm transition-colors",
+                "flex items-center gap-3 px-4 py-3  text-sm transition-colors",
                 active
                   ? "bg-primary/20 text-accent"
                   : "text-muted-foreground hover:bg-primary/10 hover:text-foreground"
@@ -71,7 +73,7 @@ export default function AdminSidebar() {
         <button
           onClick={handleLogout}
           className="
-            flex items-center gap-3 w-full px-4 py-3 rounded-md
+            flex items-center gap-3 w-full px-4 py-3 
             text-sm text-muted-foreground
             hover:bg-destructive/10 hover:text-destructive
             transition-colors
