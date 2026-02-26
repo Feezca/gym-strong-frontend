@@ -4,17 +4,25 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { MoreHorizontal } from "lucide-react"
-import { useState } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./ui/table"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu"
 import { ColumnDef, TableAction } from "./types-table"
+
+interface PaginationInfo {
+  pageNumber: number
+  pageSize: number
+  totalPages: number
+  totalElements: number
+}
 
 interface TableCustomProps<T> {
   title: string
   columns: ColumnDef<T>[]
   data: T[]
   actions?: TableAction<T>[]
-  pageSize?: number
+  pagination?: PaginationInfo
+  onPageChange?: (page: number) => void
 }
 
 export function TableCustom<T>({
@@ -22,17 +30,22 @@ export function TableCustom<T>({
   columns,
   data,
   actions,
-  pageSize = 5,
+  pagination,
+  onPageChange,
 }: TableCustomProps<T>) {
-  const [page, setPage] = useState(1)
-
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  
   const visibleColumns = columns.filter(c => c.type !== "hidden")
 
-  const totalPages = Math.ceil(data.length / pageSize)
-  const paginatedData = data.slice(
-    (page - 1) * pageSize,
-    page * pageSize
-  )
+  // Si hay paginación del servidor, usarla; sino, usar valores por defecto
+  const currentPage = pagination?.pageNumber || 0
+  const pageSize = pagination?.pageSize || 20
+  const totalPages = pagination?.totalPages || Math.ceil(data.length / pageSize)
+  const totalElements = pagination?.totalElements || data.length
+  
+  const displayPage = currentPage + 1 // Mostrar página 1-indexed al usuario
+  const paginatedData = data
 
   return (
     <div className="space-y-4">
@@ -130,26 +143,49 @@ export function TableCustom<T>({
       </div>
 
       {/* PAGINATION */}
-      <div className="flex justify-end gap-2">
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={page === 1}
-          onClick={() => setPage(p => p - 1)}
-        >
-          Prev
-        </Button>
-        <span className="text-xs font-mono">
-          {page} / {totalPages}
-        </span>
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={page === totalPages}
-          onClick={() => setPage(p => p + 1)}
-        >
-          Next
-        </Button>
+      <div className="flex justify-between items-center">
+        <p className="text-xs text-muted-foreground">
+          Mostrando {data.length > 0 ? currentPage * pageSize + 1 : 0} a {Math.min((currentPage + 1) * pageSize, totalElements)} de {totalElements} resultados
+        </p>
+        <div className="flex justify-end gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={currentPage === 0}
+            onClick={() => {
+              const newPage = currentPage - 1
+              if (onPageChange) {
+                onPageChange(newPage)
+              } else {
+                const params = new URLSearchParams(searchParams.toString())
+                params.set('page', String(newPage))
+                router.push(`?${params.toString()}`)
+              }
+            }}
+          >
+            Prev
+          </Button>
+          <span className="text-xs font-mono">
+            {displayPage} / {totalPages}
+          </span>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={currentPage === totalPages - 1 || totalPages === 0}
+            onClick={() => {
+              const newPage = currentPage + 1
+              if (onPageChange) {
+                onPageChange(newPage)
+              } else {
+                const params = new URLSearchParams(searchParams.toString())
+                params.set('page', String(newPage))
+                router.push(`?${params.toString()}`)
+              }
+            }}
+          >
+            Next
+          </Button>
+        </div>
       </div>
     </div>
   )

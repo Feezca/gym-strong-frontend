@@ -37,10 +37,10 @@ export async function fetchWithAuth(
 
     // Get JWT token from session
     const accessToken = session?.accessToken
-    console.log("access token", accessToken)
+    
     // Get workplace UUID from cookies if it exists
     const workplaceCookie = cookieStore.get('workplace')
-    console.log("cookie ",workplaceCookie)
+    
     // Build headers
     const headers = new Headers(options?.headers)
     

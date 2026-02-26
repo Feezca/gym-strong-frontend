@@ -35,7 +35,7 @@ export default function Form() {
     return (
         <div>
             <FormBuilder
-                title="Nuevo socio"
+                title="Nuevo entrenador"
                 className="max-w-1/3"
                 columns={3}
                 schema={schema}
