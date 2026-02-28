@@ -1,16 +1,27 @@
 "use client";
 import { FormBuilder } from "@/components/form-builder";
-import { FieldDef } from "@/components/types-form";
+import { FieldDef, SelectOption } from "@/components/types-form";
 import z from "zod";
 
-export default function Form() {
+type FormProps = {
+    trainerOptions: SelectOption[]
+}
+export default function Form({ trainerOptions }: FormProps) {
     const schema = z.object({
         name: z.string().min(3),
         email: z.string().email(),
         phone: z.string().optional(),
+        membershipType: z.string().optional(),
         joinDate: z.string(),
+        trainerId: z.coerce.number()
     });
     type UserFormValues = z.infer<typeof schema>;
+
+    const membershipOptions: SelectOption[] = [
+        { label: "Básica", value: "basic" },
+        { label: "Premium", value: "premium" },
+        { label: "VIP", value: "vip" },
+    ];  
 
     const fields: FieldDef<UserFormValues>[] = [
         {
@@ -32,10 +43,23 @@ export default function Form() {
             placeholder: "341-555-1234",
         },
         {
+            name: "membershipType",
+            label: "Tipo de membresía",
+            type: "select",
+            options: membershipOptions,
+        },
+        {
             name: "joinDate",
             label: "Fecha de ingreso",
             type: "date",
         },
+        {
+            name: "trainerId",
+            label: "Entrenador asignado",
+            type: "select",
+            options: trainerOptions,
+            span:4
+        }
     ];
 
     return (
@@ -46,9 +70,9 @@ export default function Form() {
                 columns={3}
                 schema={schema}
                 fields={fields}
-                endpoint="/api/admin/members"
+                endpoint="/api/member"
                 method="POST"
-                onSuccess={() => console.log("saved")}
+                successPath="/admin/members"
             />
         </div>
     );

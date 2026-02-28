@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 
 // const BACKEND_URL = "http://localhost:8080"
-const BACKEND_URL = process.env.API_URL || 'http://localhost:8080'
+export const BACKEND_URL = process.env.API_URL || 'http://localhost:8080'
 
 export async function GET(
   req: NextRequest,

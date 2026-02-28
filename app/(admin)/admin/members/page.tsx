@@ -1,61 +1,43 @@
 
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { get } from "@/app/base/lib/client/base";
+import { ServerPage } from "@/app/base/models/base-definitions";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { Search, Plus, Mail, Phone } from "lucide-react";
-import { ColumnDef } from "@/components/types-table";
-import { TableCustom } from "@/components/custom-table";
-import MembersTable from "./table";
 import { Member } from "@/lib/types";
+import { Plus } from "lucide-react";
 import Link from "next/link";
+import { EneCellDef, EneTable } from "@/components/table/enetable";
+;
 
-export default function MembersPage() {
-    // TODO: Fetch from API: const members = await get<Member[]>('/api/members');
-    const members = [
-        {
-            id: "1",
-            name: "Juan Pérez",
-            email: "juan@email.com",
-            phone: "555-0101",
-            status: "active",
-            membershipType: "Premium",
-        },
-        {
-            id: "2",
-            name: "María García",
-            email: "maria@email.com",
-            phone: "555-0102",
-            status: "active",
-            membershipType: "Básico",
-        },
-        {
-            id: "3",
-            name: "Carlos López",
-            email: "carlos@email.com",
-            phone: "555-0103",
-            status: "inactive",
-            membershipType: "Premium",
-        },
-    ];
+type PageProps = {
+    searchParams:Record<string, any>;
+};
 
-    const columns: ColumnDef[] = [
-        { id: "name", header: "Nombre", accessor: "name", type: "text" },
-        { id: "email", header: "Email", accessor: "email", type: "text" },
-        { id: "phone", header: "Teléfono", accessor: "phone", type: "text" },
+export default async function MembersPage({ searchParams }: PageProps) {
+    
+    const response = (
+            await get(`/api/member/search`, {
+                ...searchParams,
+                page: searchParams?.page ?? "0",
+                size: searchParams?.size ?? "10",
+            })
+        ).data as ServerPage<Member>;
+        
+
+    const columns: EneCellDef[] = [
+        { id: "name", header: "Nombre", first: { type: "text", accessor: "name" } },
+        { id: "email", header: "Email", first: { type: "text", accessor: "email" } },
+        { id: "phone", header: "Teléfono", first: { type: "text", accessor: "phone" } },
         {
             id: "status",
             header: "Estado",
-            accessor: "status",
-            type: "badge",
+            first: { type: "badge", accessor: "status",},
             variant: { active: "default", inactive: "secondary" },
         },
         {
             id: "membershipType",
             header: "Tipo de Membresía",
-            accessor: "membershipType",
-            type: "text",
-        },
+            first: { type: "text", accessor: "membershipType" },
+        }
     ];
 
     return (
@@ -78,7 +60,12 @@ export default function MembersPage() {
                   </Link>
                 </Button>
             </div>
-           <MembersTable columns={columns} data={members as Member[]} title="Socios" />
+           <EneTable
+                columns={columns}
+                data={response.content ?? []}
+                filters={[]}
+                pageInfo={response}
+            />
         </div>
     );
 }

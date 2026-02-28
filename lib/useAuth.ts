@@ -6,6 +6,7 @@ import type { Session } from 'next-auth'
 
 interface ExtendedSession extends Session {
   accessToken?: string
+  refreshToken?: string
 }
 
 export function useAuth() {
@@ -18,5 +19,6 @@ export function useAuth() {
     isLoading: status === 'loading',
     user: session?.user,
     accessToken: (session as ExtendedSession)?.accessToken,
+    refreshToken: (session as ExtendedSession)?.refreshToken,
   }
 }

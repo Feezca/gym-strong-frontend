@@ -26,6 +26,7 @@ import {
 import { FormBuilderProps } from "./types-form";
 import { cn } from "@/lib/utils";
 import { post, put } from "@/app/base/lib/client/base";
+import { useRouter } from "next/navigation";
 
 // Ajusta tu path de importación
 
@@ -41,8 +42,10 @@ export function FormBuilder<T extends FieldValues>({
     onSuccess,
     onError,
     submitLabel = "Guardar",
+    successPath
 }: FormBuilderProps<T>) {
     const [loading, setLoading] = useState(false);
+    const router = useRouter();
 
     // Inicializar hook form
     const form = useForm<T>({
@@ -60,15 +63,19 @@ export function FormBuilder<T extends FieldValues>({
         setLoading(true);
         try {
             const res = method == "POST" ? await post(endpoint, values) : await put(endpoint, values);
+            console.log("res",res)
 
             if (!res.ok) {
                  throw new Error(
-                    res.error?.errores[0].mensaje || "Error al enviar formulario",
+                    res.error?.message || "Error al enviar formulario",
                 );
             }
 
             const data = res.data;
             onSuccess?.(data);
+            if(successPath){
+                router.push(successPath)
+            }
         } catch (error) {
             console.error(error);
             onError?.(error);
@@ -119,11 +126,11 @@ export function FormBuilder<T extends FieldValues>({
                                                     <SelectTrigger>
                                                         <SelectValue
                                                             placeholder={
-                                                                fieldDef.placeholder
+                                                                fieldDef.placeholder ?? "Selecciona una opción"
                                                             }
                                                         />
                                                     </SelectTrigger>
-                                                    <SelectContent>
+                                                    <SelectContent className="mt-8 bg-background">
                                                         {fieldDef.options.map(
                                                             (opt) => (
                                                                 <SelectItem

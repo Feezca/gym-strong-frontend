@@ -4,6 +4,7 @@
 import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
 import { cookies } from 'next/headers'
+import { BACKEND_URL } from '@/app/api/proxy/[...path]/route'
 
 interface ExtendedSession {
   user?: {
@@ -13,6 +14,7 @@ interface ExtendedSession {
     role: string
   }
   accessToken?: string
+  refreshToken?: string
 }
 
 interface FetchOptions extends Omit<RequestInit, 'next'> {
@@ -56,20 +58,48 @@ export async function fetchWithAuth(
     if (workplaceCookie?.value) {
       headers.set('x-uuid', workplaceCookie.value)
     }
-
+    
     // Perform fetch with authentication headers
     const response = await fetch(url, {
       ...options,
       headers,
       credentials: 'include', // Include cookies for Spring backend
     })
-
+    
     // Handle 401 Unauthorized - token might be expired
-    if (response.status === 401) {
-      console.warn('401 on:', url)
-      console.warn('Unauthorized request - token may be expired')
-      // NextAuth handles token refresh automatically via session
+   if (response.status === 401 && session?.refreshToken) {
+
+    console.log("Access token expired. Refreshing...")
+
+    const refreshResponse = await fetch(
+      `${BACKEND_URL}/api/auth/refresh`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          refreshToken: session.refreshToken
+        })
+      }
+    )
+
+    if (!refreshResponse.ok) {
+      throw new Error("Session expired")
     }
+
+    const refreshed = await refreshResponse.json()
+
+    // IMPORTANTE:
+    // Acá actualizar la sesión manualmente
+    // o reintentar request con nuevo access token
+
+    headers.set("Authorization", `Bearer ${refreshed.accessToken}`)
+
+    return await fetch(url, {
+      ...options,
+      headers,
+      credentials: "include"
+    })
+  }
 
     return response
   } catch (error) {
@@ -101,6 +131,38 @@ export async function getSession(): Promise<ExtendedSession | null> {
   return getServerSession(authOptions) as Promise<ExtendedSession | null>
 }
 
+export async function refreshAccessToken(token: any) {
+  try {
+    const response = await fetch(
+      `${process.env.API_URL}/auth/refresh`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          refreshToken: token.refreshToken
+        })
+      }
+    )
+    if (!response.ok) {
+      throw new Error("Failed to refresh")
+    }
+    console.log("........refreshiiing ")
+    const refreshed = await response.json()
+
+    return {
+      ...token,
+      accessToken: refreshed.accessToken,
+      refreshToken: refreshed.refreshToken,
+      accessTokenExpires: Date.now() + 15 * 60 * 1000,
+    }
+
+  } catch (error) {
+    return {
+      ...token,
+      error: "RefreshAccessTokenError",
+    }
+  }
+}
 // // lib/actions.ts
 // 'use server'
 

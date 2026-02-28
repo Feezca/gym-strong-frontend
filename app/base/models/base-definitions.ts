@@ -15,11 +15,9 @@ export interface Model {
 }
 
 export interface ServerError {
-    httpStatusCode: number;
-    errores: {
-        codigo: string;
-        mensaje: string;
-    }[];
+    status: number;
+    message: string;
+    timestamp: string;
 }
 
 export interface ServerPageable {

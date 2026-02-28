@@ -53,7 +53,7 @@ export async function serverFetch(
     options?: FetchOptions,
 ): Promise<Response> {
     const url = `${API_BASE}${endpoint}`;
-
+    console.log(".......",url)
     return fetchWithAuth(url, {
         ...options,
         headers: {
@@ -152,13 +152,9 @@ export async function get<T extends Model>(
         }
 
         ret.error = {
-            httpStatusCode: response.status,
-            errores: [
-                {
-                    codigo: "NON_JSON_RESPONSE",
-                    mensaje: "Expected JSON response but got non-JSON content.",
-                },
-            ],
+            status: response.status,
+            message: "Expected JSON response but got non-JSON content.",
+            timestamp: ""
         };
 
         return ret;
@@ -221,14 +217,11 @@ export async function post<T extends Model>(
         }
 
         ret.error = {
-            httpStatusCode: 500,
-            errores: [
-                {
-                    codigo: "ERROR_INTERNO",
-                    mensaje: "Error interno desconocido.",
-                },
-            ],
-        };
+            status: 500,
+            message: "Error interno desconocido.",
+            timestamp:""     
+        }
+            
         return ret;
     }
 
@@ -322,14 +315,11 @@ export async function put<T extends Model>(
         }
 
         ret.error = {
-            httpStatusCode: 500,
-            errores: [
-                {
-                    codigo: "ERROR_INTERNO",
-                    mensaje: "Error interno desconocido.",
-                },
-            ],
-        };
+            status: 500,
+            message: "Error interno desconocido.",
+            timestamp:""   
+            
+        }
         return ret;
     }
 
@@ -393,13 +383,9 @@ export async function del<T extends Model>(
         }
 
         ret.error = {
-            httpStatusCode: 500,
-            errores: [
-                {
-                    codigo: "ERROR_INTERNO",
-                    mensaje: "Error interno desconocido.",
-                },
-            ],
+            status: 500,
+            message: "Error interno desconocido.",
+            timestamp:""
         };
         return ret;
     }

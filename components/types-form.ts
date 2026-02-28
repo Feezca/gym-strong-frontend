@@ -42,4 +42,5 @@ export interface FormBuilderProps<T extends FieldValues> {
   onSuccess?: (data: any) => void
   onError?: (error: unknown) => void
   submitLabel?: string
+  successPath?: string
 }

@@ -1922,15 +1922,15 @@ export function EneTable<TData, TValue>({
       {/* <ScrollArea ref={scrollRef} className="flex flex-col h-full gap-3 rounded-md border relative"> */}
       <div
         ref={scrollRef}
-        className="h-full w-full overflow-y-scroll rounded-md border"
+        className="h-full w-full overflow-y-scroll border border-primary/20"
       >
         {/* <TableHeader className="sticky top-0 bg-secondary z-50"> */}
         <Table>
           <TableHeader className="bg-secondary">
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
+              <TableRow className="bg-primary text-secondary" key={headerGroup.id}>
                 {contextActions || topContextActions ? (
-                  <TableHead className="w-4 [&:has([role=checkbox])]:pr-2">
+                  <TableHead className="p-4 text-xs font-black uppercase tracking-widest text-secondary ">
                     <div className="flex justify-center">
                       <Checkbox
                         checked={table

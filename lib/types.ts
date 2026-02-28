@@ -1,3 +1,5 @@
+import { Model } from "@/app/base/models/base-definitions"
+
 // Shared types for the application
 export type Role = 'SUPERADMIN' | 'ADMIN' | 'TRAINER' | 'MEMBER'
 export interface User {
@@ -8,8 +10,7 @@ export interface User {
   avatar?: string
 }
 
-export interface Member {
-  id: string
+export interface Member extends Model{
   name: string
   email: string
   phone: string
