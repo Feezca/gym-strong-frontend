@@ -1,14 +1,24 @@
+import { get } from "@/app/base/lib/client/base";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Member } from "@/lib/types";
 import { Users, CreditCard, TrendingUp, Package } from "lucide-react";
 
-export default function AdminDashboard() {
-    // TODO: Fetch real data from API
+export default async function AdminDashboard() {
+    
+    const lastFourMemberResponse = (await get("/api/member/recent")).data as Member[];
+    const memberStats = (await get("/api/member/statistics")).data as {
+        totalMembers: number;
+        activeMembers: number;
+        newMembersThisMonth: Member[];
+        monthlyGrowthPercentage: number;
+    };
+    
     const stats = [
         {
             title: "Socios Activos",
-            value: "247",
-            change: "+12%",
+            value: memberStats.activeMembers.toString(),
+            change: `${memberStats.monthlyGrowthPercentage}%`,
             icon: Users,
         },
         {
@@ -37,6 +47,13 @@ export default function AdminDashboard() {
         }
         return amount.toString();
     };
+
+    const calculateDaysJoined = (joinDate: string) => {
+        const joinDateObj = new Date(joinDate);
+        const currentDate = new Date();
+        const diffTime = Math.abs(currentDate.getTime() - joinDateObj.getTime());
+        return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    }
 
     return (
         <div className="p-8">
@@ -96,9 +113,9 @@ export default function AdminDashboard() {
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-4">
-                            {[1, 2, 3, 4].map((i) => (
+                            {lastFourMemberResponse.map((member) => (
                                 <div
-                                    key={i}
+                                    key={member.id}
                                     className="flex items-center gap-4"
                                 >
                                     <div className="h-10 w-10 rounded-full border-2 border-primary flex items-center justify-center">
@@ -107,13 +124,13 @@ export default function AdminDashboard() {
                                     <div className="flex justify-between w-full">
                                         <div>
                                             <p className="font-medium text-secondary-foreground">
-                                                Miembro {i}
+                                                Miembro {member.name}
                                             </p>
                                             <p className="text-sm text-accent/50">
-                                                Se unió hace {i} días
+                                                Se unió hace {calculateDaysJoined(member.joinDate)} días
                                             </p>
                                         </div>
-                                        <Badge variant="outline" className="rounded-none h-6">Activo</Badge>
+                                        <Badge variant="outline" className="rounded-none h-6">{member.status}</Badge>
 
                                     </div>
                                 </div>

@@ -30,6 +30,36 @@ import { useRouter } from "next/navigation";
 
 // Ajusta tu path de importación
 
+function toLocalDateTime(value: unknown): string | undefined {
+    if (typeof value !== "string" || !value.trim()) return undefined;
+
+    const raw = value.trim();
+    let year: string | undefined;
+    let month: string | undefined;
+    let day: string | undefined;
+
+    const isoMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (isoMatch) {
+        [, year, month, day] = isoMatch;
+    } else {
+        const dmyMatch = raw.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+        if (dmyMatch) {
+            day = dmyMatch[1].padStart(2, "0");
+            month = dmyMatch[2].padStart(2, "0");
+            year = dmyMatch[3];
+        }
+    }
+
+    if (!year || !month || !day) return undefined;
+
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2, "0");
+    const minutes = String(now.getMinutes()).padStart(2, "0");
+    const seconds = String(now.getSeconds()).padStart(2, "0");
+
+    return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
+}
+
 export function FormBuilder<T extends FieldValues>({
     title,
     columns,
@@ -54,15 +84,26 @@ export function FormBuilder<T extends FieldValues>({
     });
 
     const onSubmit = async (values: T) => {
+        const payload = { ...values } as Record<string, unknown>;
+
+        fields.forEach((fieldDef) => {
+            if (fieldDef.type === "date") {
+                const transformed = toLocalDateTime(payload[fieldDef.name]);
+                if (transformed) {
+                    payload[fieldDef.name] = transformed;
+                }
+            }
+        });
+
         // Si no hay endpoint, quizás quieras pasar la data al padre directamente
         if (!endpoint) {
-            onSuccess?.(values);
+            onSuccess?.(payload as T);
             return;
         }
 
         setLoading(true);
         try {
-            const res = method == "POST" ? await post(endpoint, values) : await put(endpoint, values);
+            const res = method == "POST" ? await post(endpoint, payload) : await put(endpoint, payload);
             console.log("res",res)
 
             if (!res.ok) {

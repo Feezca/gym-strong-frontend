@@ -11,6 +11,7 @@ export interface User {
 }
 
 export interface Member extends Model{
+  id: number;
   name: string
   email: string
   phone: string
@@ -21,18 +22,8 @@ export interface Member extends Model{
   trainerId?: string
 }
 
-export interface Payment {
-  id: string
-  memberId: string
-  memberName: string
-  amount: number
-  date: string
-  status: "paid" | "pending" | "overdue"
-  method: string
-}
-
 export interface Product {
-  id: string
+  id: number
   name: string
   description: string
   price: number
@@ -41,10 +32,10 @@ export interface Product {
 }
 
 export interface Routine {
-  id: string
-  memberId: string
+  id: number
+  memberid: number
   memberName: string
-  trainerId: string
+  trainerid: number
   trainerName: string
   name: string
   description: string
@@ -53,7 +44,7 @@ export interface Routine {
 }
 
 export interface Exercise {
-  id: string
+  id: number
   name: string
   sets: number
   reps: string
@@ -62,12 +53,12 @@ export interface Exercise {
 }
 
 export interface WorkoutLog {
-  id: string
-  routineId: string
-  memberId: string
+  id: number
+  routineid: number
+  memberid: number
   date: string
   exercises: {
-    exerciseId: string
+    exerciseid: number
     completed: boolean
     weight?: number
     notes?: string
@@ -75,8 +66,8 @@ export interface WorkoutLog {
 }
 
 export interface Progress {
-  id: string
-  memberId: string
+  id: number
+  memberid: number
   date: string
   weight: number
   bodyFat?: number
@@ -87,4 +78,13 @@ export interface Progress {
     legs?: number
   }
   photos?: string[]
+}
+
+export interface Payment {
+  id: number
+  member: Member;
+  amount: number;
+  date: string;
+  status: "paid" | "pending" | "overdue";
+  method: string;
 }

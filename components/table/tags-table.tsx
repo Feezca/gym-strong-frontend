@@ -131,13 +131,13 @@ export default function TagsTable(
               <div>{props.tag.name}</div>
             </Badge>
           </div>
-          <EneTable 
-              filters={filters}
-              columns={columns}
-              data={dataMS.content}
-              pageInfo={dataMS}
-              noResults={"No se encontraron " + categoryLabel + " con esta etiqueta."}
-          />
+            <EneTable 
+                filters={filters}
+                columns={columns}
+                data={dataMS.content}
+                pageInfo={dataMS}
+                noResults={"No se encontraron " + categoryLabel + " con esta etiqueta."}
+            />
         </div>
     )
 }

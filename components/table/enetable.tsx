@@ -1928,7 +1928,7 @@ export function EneTable<TData, TValue>({
         <Table>
           <TableHeader className="bg-secondary">
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow className="bg-primary text-secondary" key={headerGroup.id}>
+              <TableRow className="bg-primary text-secondary uppercase" key={headerGroup.id}>
                 {contextActions || topContextActions ? (
                   <TableHead className="p-4 text-xs font-black uppercase tracking-widest text-secondary ">
                     <div className="flex justify-center">
@@ -2008,7 +2008,7 @@ export function EneTable<TData, TValue>({
             ))}
           </TableHeader>
 
-          <TableBody>
+          <TableBody className="bg-black/40">
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row, index) => {
                 const rowColor = getRowColor
