@@ -15,6 +15,7 @@ export const middleware = withAuth(
 
 export const config = {
   matcher: [
+    '/superadmin/:path*',
     '/admin/:path*',
     '/trainer/:path*',
     '/member/:path*',
