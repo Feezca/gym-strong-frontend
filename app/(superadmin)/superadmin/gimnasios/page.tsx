@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/table";
 import { getGyms } from "@/features/gyms/api";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { formatCount, formatDate } from "@/features/gyms/format";
+import { formatCount, formatDate } from "@/lib/format";
 import { Plus } from "lucide-react";
 import Link from "next/link";
 

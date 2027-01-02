@@ -1,6 +1,6 @@
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
-import { formatCount, formatPrice } from "@/features/gyms/format";
+import { formatCount, formatPrice } from "@/lib/format";
 import { getPlans } from "@/features/plans/api";
 import { Plus } from "lucide-react";
 import Link from "next/link";

@@ -1,71 +1,155 @@
-
-import { get } from "@/app/base/lib/client/base";
-import { ServerPage } from "@/app/base/models/base-definitions";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { StatusPill } from "@/components/shared/StatusPill";
 import { Button } from "@/components/ui/button";
-import { Member } from "@/lib/types";
-import { Plus } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/components/ui/table";
+import { getMembers, getTrainers } from "@/features/members/api";
+import { Initials } from "@/features/members/components/Initials";
+import { MEMBER_STATE, memberState, membershipLabel } from "@/features/members/format";
+import { formatCount, formatPrice } from "@/lib/format";
+import { UserPlus } from "lucide-react";
 import Link from "next/link";
-import { EneCellDef, EneTable } from "@/components/table/enetable";
-;
 
-type PageProps = {
-    searchParams:Record<string, any>;
-};
+const SELECT_CLASS =
+    "h-12 rounded-full border border-input bg-popover px-4 text-sm text-popover-foreground";
 
-export default async function MembersPage({ searchParams }: PageProps) {
-    
-    const response = (
-            await get(`/api/member/search`, {
-                ...searchParams,
-                page: searchParams?.page ?? "0",
-                size: searchParams?.size ?? "10",
-            })
-        ).data as ServerPage<Member>;
-        
+export default async function MembersPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ q?: string; state?: string; trainer?: string; page?: string }>;
+}) {
+    const params = await searchParams;
+    const search = typeof params.q === "string" ? params.q : "";
+    const state = params.state && params.state in MEMBER_STATE ? params.state : "";
+    const trainer = /^\d+$/.test(params.trainer ?? "") ? params.trainer! : "";
+    const page = Math.max(Number.parseInt(params.page ?? "", 10) || 0, 0);
 
-    const columns: EneCellDef[] = [
-        { id: "name", header: "Nombre", first: { type: "text", accessor: "name" } },
-        { id: "email", header: "Email", first: { type: "text", accessor: "email" } },
-        { id: "phone", header: "Teléfono", first: { type: "text", accessor: "phone" } },
-        {
-            id: "status",
-            header: "Estado",
-            first: { type: "badge", accessor: "status",},
-            variant: { active: "default", inactive: "secondary" },
+    const [members, trainers] = await Promise.all([
+        getMembers({ search, state, trainerId: trainer, page }),
+        getTrainers(),
+    ]);
+    const filtered = Boolean(search || state || trainer);
+
+    const pageHref = (target: number) => ({
+        query: {
+            ...(search && { q: search }),
+            ...(state && { state }),
+            ...(trainer && { trainer }),
+            page: target,
         },
-        {
-            id: "membershipType",
-            header: "Tipo de Membresía",
-            first: { type: "text", accessor: "membershipType" },
-        }
-    ];
+    });
 
     return (
-        <div className="p-8">
-            <div className="flex items-center justify-between mb-8">
-                <div>
-                    <h1 className="text-2xl font-semibold text-primary">
-                        Socios
-                    </h1>
-                    <p className="text-muted-foreground text-sm font-medium mt-2">
-                        Gestiona los miembros del gimnasio
-                    </p>
-                </div>
-                <Button
-                    className="bg-primary rounded-none hover:bg-primary/30 font-medium text-secondary"
-                >
-                  <Link href="/admin/members/new" className="flex items-center">  
-                    <Plus className="h-4 w-4 mr-2" />
-                    <span>Agregar Socio</span>
-                  </Link>
+        <>
+            <PageHeader
+                title="Socios"
+                subtitle={`${formatCount(members.totalElements)} ${
+                    members.totalElements === 1 ? "socio" : "socios"
+                }`}
+            >
+                <Button asChild className="h-12 rounded-full">
+                    <Link href="/admin/members/new">
+                        <UserPlus aria-hidden />
+                        Nuevo socio
+                    </Link>
                 </Button>
-            </div>
-           <EneTable
-                columns={columns}
-                data={response.content ?? []}
-                filters={[]}
-                pageInfo={response}
-            />
-        </div>
+            </PageHeader>
+
+            <section className="glass overflow-hidden rounded-3xl">
+                <form className="flex flex-wrap gap-2 p-4" role="search">
+                    <Input
+                        name="q"
+                        type="search"
+                        defaultValue={search}
+                        placeholder="Buscá por nombre o correo"
+                        aria-label="Buscar socio"
+                        className="h-12 min-w-56 flex-1 rounded-full px-4 dark:bg-white/10"
+                    />
+                    <select name="state" defaultValue={state} aria-label="Estado" className={SELECT_CLASS}>
+                        <option value="">Todos los estados</option>
+                        {Object.entries(MEMBER_STATE).map(([value, { label }]) => (
+                            <option key={value} value={value}>{label}</option>
+                        ))}
+                    </select>
+                    <select name="trainer" defaultValue={trainer} aria-label="Profe" className={SELECT_CLASS}>
+                        <option value="">Todos los profes</option>
+                        {trainers.map((t) => (
+                            <option key={t.id} value={t.id}>{t.name}</option>
+                        ))}
+                    </select>
+                    <Button type="submit" className="h-12 rounded-full">Filtrar</Button>
+                </form>
+
+                {members.content.length === 0 ? (
+                    <p className="border-t p-6 text-sm">
+                        {filtered
+                            ? "Ningún socio coincide con la búsqueda."
+                            : "Todavía no hay socios."}
+                    </p>
+                ) : (
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Socio</TableHead>
+                                <TableHead>Estado</TableHead>
+                                <TableHead>Plan</TableHead>
+                                <TableHead>Profe asignado</TableHead>
+                                <TableHead className="text-right">Acción</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {members.content.map((member) => (
+                                <TableRow key={member.id}>
+                                    <TableCell>
+                                        <div className="flex items-center gap-3">
+                                            <Initials name={member.name} />
+                                            <div>
+                                                <p className="font-semibold">{member.name}</p>
+                                                <p className="text-muted-foreground">{member.email}</p>
+                                            </div>
+                                        </div>
+                                    </TableCell>
+                                    <TableCell>
+                                        <StatusPill {...MEMBER_STATE[memberState(member)]} />
+                                    </TableCell>
+                                    <TableCell>
+                                        <p>{membershipLabel(member.membershipType)}</p>
+                                        {member.debt > 0 && (
+                                            <p className="text-muted-foreground">Debe {formatPrice(member.debt)}</p>
+                                        )}
+                                    </TableCell>
+                                    <TableCell>{member.trainerName ?? "Sin asignar"}</TableCell>
+                                    <TableCell className="text-right">
+                                        <Link
+                                            href={`/admin/members/${member.id}`}
+                                            className="inline-flex h-12 items-center font-medium hover:underline"
+                                        >
+                                            Ver perfil
+                                        </Link>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                )}
+            </section>
+
+            {members.totalPages > 1 && (
+                <nav className="flex items-center justify-end gap-4 text-sm">
+                    {members.number > 0 && <Link href={pageHref(members.number - 1)}>Anterior</Link>}
+                    <span>Página {members.number + 1} de {members.totalPages}</span>
+                    {members.number + 1 < members.totalPages && (
+                        <Link href={pageHref(members.number + 1)}>Siguiente</Link>
+                    )}
+                </nav>
+            )}
+        </>
     );
 }

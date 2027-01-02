@@ -1,179 +1,85 @@
-import { get } from "@/app/base/lib/client/base";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Member } from "@/lib/types";
-import { Users, CreditCard, TrendingUp, Package } from "lucide-react";
+import { BarChart } from "@/components/shared/BarChart";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { StatCard } from "@/components/shared/StatCard";
+import { Button } from "@/components/ui/button";
+import { getAdminDashboard } from "@/features/dashboard/api";
+import { RecentPayments } from "@/features/dashboard/components/RecentPayments";
+import { formatCompactPrice, formatCount, formatMonth, formatPrice } from "@/lib/format";
+import { Banknote, Receipt, UserPlus, Users } from "lucide-react";
+import Link from "next/link";
 
-export default async function AdminDashboard() {
-    
-    const lastFourMemberResponse = (await get("/api/member/recent")).data as Member[];
-    const memberStats = (await get("/api/member/statistics")).data as {
-        totalMembers: number;
-        activeMembers: number;
-        newMembersThisMonth: Member[];
-        monthlyGrowthPercentage: number;
-    };
-    
-    const stats = [
-        {
-            title: "Socios Activos",
-            value: memberStats.activeMembers.toString(),
-            change: `${memberStats.monthlyGrowthPercentage}%`,
-            icon: Users,
-        },
-        {
-            title: "Ingresos del Mes",
-            value: "18420",
-            change: "+8%",
-            icon: TrendingUp,
-        },
-        {
-            title: "Pagos Pendientes",
-            value: "23",
-            change: "-5%",
-            icon: CreditCard,
-        },
-        {
-            title: "Productos Vendidos",
-            value: "89",
-            change: "+15%",
-            icon: Package,
-        },
-    ];
+function revenueHint(current: number, previous: number) {
+    if (previous === 0) return "Sin cobros el mes anterior";
+    const change = ((current - previous) / previous) * 100;
+    const sign = change > 0 ? "+" : "";
+    return `${sign}${change.toLocaleString("es-AR", { maximumFractionDigits: 1 })}% vs. mes anterior`;
+}
 
-    const transformAmountsInK = (amount: number) => {
-        if (amount >= 1000) {
-            return (amount / 1000).toFixed(1) + "K";
-        }
-        return amount.toString();
-    };
-
-    const calculateDaysJoined = (joinDate: string) => {
-        const joinDateObj = new Date(joinDate);
-        const currentDate = new Date();
-        const diffTime = Math.abs(currentDate.getTime() - joinDateObj.getTime());
-        return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    }
+export default async function AdminDashboardPage() {
+    const data = await getAdminDashboard();
 
     return (
-        <div className="p-8">
-            <div className="mb-8">
-                <p className="text-2xl font-semibold text-primary">Dashboard</p>
-                <p className="text-muted-foreground font-medium text-sm mt-2">
-                    Reporte general del gimnasio
-                </p>
+        <>
+            <PageHeader title="Inicio" subtitle={data.gymName ?? "Resumen del mes"}>
+                <div className="flex flex-wrap gap-2">
+                    <Button asChild variant="ghost" className="h-12 rounded-full border border-white/20 bg-white/15 px-4 hover:bg-white/25">
+                        <Link href="/admin/members/new">
+                            <UserPlus aria-hidden />
+                            Nuevo socio
+                        </Link>
+                    </Button>
+                    <Button asChild className="h-12 rounded-full">
+                        <Link href="/admin/payments/new">
+                            <Banknote aria-hidden />
+                            Cobrar cuota
+                        </Link>
+                    </Button>
+                </div>
+            </PageHeader>
+
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <StatCard
+                    label="Recaudado este mes"
+                    value={formatPrice(data.revenueThisMonth)}
+                    hint={revenueHint(data.revenueThisMonth, data.revenuePreviousMonth)}
+                    icon={Banknote}
+                />
+                <StatCard
+                    label="Deuda total"
+                    value={formatPrice(data.debtTotal)}
+                    hint={`${formatCount(data.debtCount)} ${data.debtCount === 1 ? "pago pendiente o vencido" : "pagos pendientes o vencidos"}`}
+                    icon={Receipt}
+                />
+                <StatCard
+                    label="Socios activos"
+                    value={formatCount(data.activeMembers)}
+                    hint="Con membresía activa"
+                    icon={Users}
+                />
+                <StatCard
+                    label="Socios nuevos"
+                    value={formatCount(data.newMembersThisMonth)}
+                    hint="Altas de este mes"
+                    icon={UserPlus}
+                />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {stats.map((stat) => {
-                    const Icon = stat.icon;
-                    return (
-                        <Card
-                            key={stat.title}
-                            className="border-primary border-0 border-t-2  "
-                        >
-                            <CardHeader className="flex flex-row items-center justify-between pb-2">
-                                <CardTitle className="text-sm font-medium text-primary text-lg ">
-                                    {stat.title}
-                                </CardTitle>
-                                <div
-                                    className={`bg-primary-foreground p-2 rounded-lg`}
-                                >
-                                    <Icon className={`h-4 w-4 text-primary`} />
-                                </div>
-                            </CardHeader>
-                            <CardContent className="flex w-full justify-between items-baseline">
-                                <div className="text-5xl font-bold text-secondary-foreground italic">
-                                    { transformAmountsInK(Number(stat.value)) }
-                                </div>
-                                <p className="text-sm text-primary/50 mt-1">
-                                    <Badge
-                                        variant={"outline"}
-                                        className={
-                                            stat.change.startsWith("+")
-                                                ? "text-primary"
-                                                : "text-red-600"
-                                        }
-                                    >
-                                        {stat.change}
-                                    </Badge>
-                                </p>
-                            </CardContent>
-                        </Card>
-                    );
-                })}
+            <div className="grid gap-4 xl:grid-cols-[3fr_2fr]">
+                <section className="glass flex flex-col gap-6 rounded-3xl p-6">
+                    <div>
+                        <h2 className="text-lg font-semibold">Ingresos por mes</h2>
+                        <p className="text-sm text-muted-foreground">Pagos cobrados en los últimos 6 meses</p>
+                    </div>
+                    <BarChart
+                        data={data.revenueByMonth.map((m) => ({
+                            label: formatMonth(m.month),
+                            value: m.amount,
+                            display: formatCompactPrice(m.amount),
+                        }))}
+                    />
+                </section>
+                <RecentPayments payments={data.recentPayments} />
             </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
-                <Card className="pt-0">
-                    <CardHeader className="border-0 border-s-2 border-primary h-16 flex items-center px-6">
-                        <CardTitle className="text-primary text-2xl italic">
-                            Nuevos Socios
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="space-y-4">
-                            {lastFourMemberResponse.map((member) => (
-                                <div
-                                    key={member.id}
-                                    className="flex items-center gap-4"
-                                >
-                                    <div className="h-10 w-10 rounded-full border-2 border-primary flex items-center justify-center">
-                                        <Users className="h-5 w-5 text-primary" />
-                                    </div>
-                                    <div className="flex justify-between w-full">
-                                        <div>
-                                            <p className="font-medium text-secondary-foreground">
-                                                Miembro {member.name}
-                                            </p>
-                                            <p className="text-sm text-accent/50">
-                                                Se unió hace {calculateDaysJoined(member.joinDate)} días
-                                            </p>
-                                        </div>
-                                        <Badge variant="outline" className="rounded-none h-6">{member.status}</Badge>
-
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </CardContent>
-                </Card>
-
-                <Card className="pt-0">
-                    <CardHeader className="border-0 border-s-2 border-primary h-16 flex items-center px-6">
-                        <CardTitle className="text-primary italic text-2xl">
-                            Últimos Pagos
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="space-y-4">
-                            {[1, 2, 3, 4].map((i) => (
-                                <div
-                                    key={i}
-                                    className="flex items-center justify-between"
-                                >
-                                    <div className="flex items-center gap-4">
-                                        <div className="h-10 w-10 rounded-full border-2 border-primary  flex items-center justify-center">
-                                            <CreditCard className="h-5 w-5 text-primary" />
-                                        </div>
-                                        <div>
-                                            <p className="font-medium text-secondary-foreground">
-                                                Pago {i}
-                                            </p>
-                                            <p className="text-sm text-accent/50">
-                                                Hace {i} horas
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <span className="font-semibold text-secondary-foreground italic text-xl">
-                                        $120
-                                    </span>
-                                </div>
-                            ))}
-                        </div>
-                    </CardContent>
-                </Card>
-            </div>
-        </div>
+        </>
     );
 }

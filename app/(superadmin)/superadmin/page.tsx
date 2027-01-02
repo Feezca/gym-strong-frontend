@@ -1,9 +1,9 @@
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
-import { formatCount, formatPrice } from "@/features/gyms/format";
+import { formatCount, formatMonth, formatPrice } from "@/lib/format";
 import { getOverview } from "@/features/platform/api";
-import { SignupsChart } from "@/features/platform/components/SignupsChart";
-import { StatCard } from "@/features/platform/components/StatCard";
+import { BarChart } from "@/components/shared/BarChart";
+import { StatCard } from "@/components/shared/StatCard";
 import { Banknote, CircleAlert, Plus, Store, UserPlus } from "lucide-react";
 import Link from "next/link";
 
@@ -62,7 +62,13 @@ export default async function OverviewPage() {
                         <h2 className="text-lg font-semibold">Altas de gimnasios</h2>
                         <p className="text-sm text-muted-foreground">Últimos 6 meses</p>
                     </div>
-                    <SignupsChart data={overview.signups} />
+                    <BarChart
+                        data={overview.signups.map((s) => ({
+                            label: formatMonth(s.month),
+                            value: s.gyms,
+                            display: formatCount(s.gyms),
+                        }))}
+                    />
                 </section>
 
                 <section className="glass flex flex-col gap-4 rounded-3xl p-6">

@@ -1,6 +1,6 @@
 import { getGym } from "@/features/gyms/api";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { formatCount, formatDate } from "@/features/gyms/format";
+import { formatCount, formatDate } from "@/lib/format";
 import { getPlans } from "@/features/plans/api";
 import { AssignPlanForm } from "@/features/plans/components/AssignPlanForm";
 import { ArrowLeft } from "lucide-react";

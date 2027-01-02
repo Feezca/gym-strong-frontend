@@ -17,3 +17,19 @@ export function formatPrice(value: number): string {
         maximumFractionDigits: 2,
     }).format(value);
 }
+
+/** "2027-01" → "ene". */
+export function formatMonth(month: string): string {
+    const [year, number] = month.split("-").map(Number);
+    return new Date(year, number - 1).toLocaleDateString("es-AR", { month: "short" });
+}
+
+/** Importe corto para gráficos: $ 1,2 M. */
+export function formatCompactPrice(value: number): string {
+    return new Intl.NumberFormat("es-AR", {
+        style: "currency",
+        currency: "ARS",
+        notation: "compact",
+        maximumFractionDigits: 1,
+    }).format(value);
+}
