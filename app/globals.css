@@ -124,3 +124,28 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Gradiente + cristal (socio y login). Ver docs/guia-estilo-v2.md */
+.theme-member {
+  --foreground: #ffffff;
+  --card: rgb(255 255 255 / 0.10);
+  --card-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #063235;
+  --muted-foreground: rgb(255 255 255 / 0.75);
+  --border: rgb(255 255 255 / 0.18);
+  color: var(--foreground);
+  background: linear-gradient(180deg, #0f2b33 0%, #35697a 30%, #5f97a0 48%, #a8677a 66%, #17282a 100%) fixed;
+}
+
+@utility glass {
+  background: rgb(15 43 51 / 0.45);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background: #1d4248;
+    backdrop-filter: none;
+  }
+}

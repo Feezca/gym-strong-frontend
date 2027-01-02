@@ -27,8 +27,9 @@ export const authOptions: NextAuthOptions = {
                 password: { label: "Password", type: "password" },
             },
             async authorize(credentials) {
+                // null => "CredentialsSignin"; un throw => error del servidor.
                 if (!credentials?.email || !credentials?.password) {
-                    throw new Error("Missing credentials");
+                    return null;
                 }
 
                 try {
@@ -44,8 +45,11 @@ export const authOptions: NextAuthOptions = {
                         credentials: "include", // Include cookies in request
                     });
 
+                    if (response.status >= 400 && response.status < 500) {
+                        return null;
+                    }
                     if (!response.ok) {
-                        throw new Error("Invalid credentials");
+                        throw new Error(`Login failed: ${response.status}`);
                     }
 
                     const data = await response.json();
@@ -60,11 +64,7 @@ export const authOptions: NextAuthOptions = {
                     };
                 } catch (error) {
                     console.error("Auth error:", error);
-                    throw new Error(
-                        error instanceof Error
-                            ? error.message
-                            : "Authentication failed",
-                    );
+                    throw new Error("ServerError");
                 }
             },
         }),
