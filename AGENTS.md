@@ -1,38 +1,26 @@
 # AGENTS.md
 
-Next.js 16 (App Router) frontend for a gym management system. Talks to a Spring Boot backend. UI copy and domain terms are Spanish (`socios`, `staff`, `rutinas`).
+Multi-tenant gym SaaS frontend: Next.js 16 App Router, React 19, Tailwind 4, shadcn/ui, NextAuth 4. Backend: Spring Boot (separate repo, `Feezca/gym-management-saas-be`). UI copy and domain terms are in Spanish.
 
 ## Commands
+- `npm run dev` (webpack on purpose, not Turbopack)
+- `npm run check`: type check, the only verification (no tests). Run it after changing code.
+- `npm run build` ignores type errors. `npm run lint` is broken (no ESLint).
 
-- `npm install` then `npm run dev` — dev server uses `next dev --webpack`; Turbopack is intentionally not used.
-- `npm run build` / `npm start`
-- `npx tsc --noEmit` — the only meaningful verification. There are **no tests** and no test runner.
-- `npm run lint` is broken: no ESLint dependency or config exists. Do not rely on it; use `tsc` + careful review.
-- `next.config.mjs` sets `typescript.ignoreBuildErrors`, so `npm run build` will NOT catch type errors.
-- `tsc` reports pre-existing errors only inside generated `.next/dev/types` (Next 16 `params`/`searchParams` Promise typing). Ignore errors under `.next/`; source files currently pass.
+## Read only what the task needs
+- Search (`rg`) before opening files. Read line ranges in large files.
+- Never read `package-lock.json`, `.next/`, `node_modules/`.
+- `components/table/enetable.tsx` (2000+ lines, to be replaced): never read it whole.
+- `docs/` and `auditoria-gym-strong-frontend.md` (Spanish; known bugs and roadmap): search for the section, don't read it all.
 
-## Environment
+## Direction
+- Screens are being rebuilt from Stitch designs (`docs/stitch/`). Don't polish old screens.
+- New code goes in `features/<domain>/{api,actions,schema,types}.ts` + `components/`; shared pieces in `components/shared/`, primitives in `components/ui/`.
+- Server Components by default. `@/*` is the repo root.
 
-`.env.local` (gitignored) requires: `API_URL` (Spring backend, defaults to `http://localhost:8080`), `NEXT_PUBLIC_API_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`.
-
-## Architecture
-
-- All backend HTTP goes through server actions in `app/base/lib/client/base.ts` (`"use server"`): `get`, `post`, `put`, `del`, `serverFetch`. They build on `fetchWithAuth` (`lib/actions.ts`), which injects the Bearer token from the NextAuth session and the `x-uuid` workplace cookie.
-- Server components call those helpers directly (e.g. `app/(admin)/admin/members/page.tsx`); client components can also call them (see `FormBuilder`).
-- `app/api/proxy/[...path]/route.ts` is a separate raw passthrough proxy. Do not confuse it with the server-action client above.
-- Route groups: `app/(public)`, `app/(admin)`, `app/(trainer)`, `app/(member)`. `middleware.ts` protects `/admin`, `/trainer`, `/member` via NextAuth.
-- Auth: NextAuth v4 credentials provider posts to Spring `/api/auth/login`; JWT session carries `accessToken`, `role`, `refreshToken` (`lib/auth.ts`, `lib/actions.ts`). Root `/` redirects to `/login`.
-- `@/*` maps to the repo root (`tsconfig.json`).
-
-## Conventions
-
-- shadcn/ui "new-york" style; add primitives to `components/ui`. Tailwind v4 via `@tailwindcss/postcss` (no `tailwind.config`); theme tokens live in `app/globals.css`.
-- Generic forms use `components/form-builder.tsx` + `FieldDef` types in `components/types-form.ts`. Date fields are converted on submit to local `yyyy-mm-ddTHH:mm:ss` (accepts native `yyyy-mm-dd` and `dd-mm-yyyy`).
-- Tables use `components/table/enetable.tsx` with `EneCellDef`; list pages receive paginated `ServerPage<T>` from the backend.
-- Backend payload/response types live in `app/base/models/base-definitions.ts`; domain models in `lib/types.ts`.
-- `FormBuilder` builds Tailwind classes via interpolation (`grid-cols-${columns}`, `col-span-${span}`); these classes are not statically detected by Tailwind v4, so verify layout classes exist before relying on them.
-
-## Repo notes
-
-- README states the repo is auto-synced from v0.app deployments; avoid assuming local git history is the source of truth.
-- No CI workflows (`.github` is effectively empty).
+## Gotchas
+- Next 16: `params` and `searchParams` are Promises.
+- Spring pages return `content`, `totalElements`, `number` (old code expects other names).
+- Enum values from the backend are UPPERCASE.
+- The backend resolves the tenant from the authenticated user, not from frontend headers.
+- Env vars (`.env.local`): `API_URL`, `NEXT_PUBLIC_API_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`.

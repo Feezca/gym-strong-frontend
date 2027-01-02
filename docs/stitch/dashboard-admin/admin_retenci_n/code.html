@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="es-AR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retención — Admin · GymApp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#063235',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0A464A',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#D8EDEA',
+        'on-primary-container': '#063235',
+        'background': '#F3F8F7',
+        'on-background': '#0B1F21',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1F21',
+        'surface-variant': '#E8F1F0',
+        'on-surface-variant': '#52696B',
+        'muted': '#52696B',
+        'outline': '#DCE8E6',
+        'outline-strong': '#B8CECA',
+        'ring': '#2F7D7E',
+        'glass-surface': 'rgba(255, 255, 255, 0.10)',
+        'glass-border': 'rgba(255, 255, 255, 0.18)',
+        'glass-muted': 'rgba(255, 255, 255, 0.75)',
+        'member-teal-deep': '#0F2B33',
+        'member-teal-mid': '#35697A',
+        'member-teal-light': '#5F97A0',
+        'member-sunset-rose': '#A8677A',
+        'member-night': '#17282A',
+        'success': '#059669',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '3xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+        'mobile-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Doto"', 'monospace'],
+        'headline': ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'big-metric': ['72px', { lineHeight: '76px', letterSpacing: '-1px', fontWeight: '900' }],
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .theme-member {
+      background: linear-gradient(180deg, #0f2b33 0%, #35697a 30%, #5f97a0 48%, #a8677a 66%, #17282a 100%) fixed;
+      color: #ffffff;
+    }
+    .glass {
+      background: rgba(11, 31, 33, 0.58);
+      border: 1px solid rgb(255 255 255 / 0.18);
+      backdrop-filter: blur(20px) saturate(140%);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .glass { background: #1d4248; backdrop-filter: none; }
+    }
+  </style>
+</head>
+<body class="font-body antialiased theme-member">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 bg-on-surface/20 z-30 lg:hidden" aria-hidden="true"></div>
+
+    <!-- White Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 glass border-r border-white/15 flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-full bg-white/15 border border-white/20 flex items-center justify-center text-white">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fitness_center</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-white leading-tight">GymApp</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-glass-muted">Club Fuerza · Palermo</span>
+            </div>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Cerrar menú" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-white/80 hover:bg-white/10 hover:text-white">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Navegación principal" class="flex flex-col gap-gutter-xs">
+          <a href="#inicio" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-white/80 hover:bg-white/10 hover:text-white font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Inicio</span>
+          </a>
+
+          <a href="#socios" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-white/80 hover:bg-white/10 hover:text-white font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Socios</span>
+          </a>
+
+          <a href="#pagos" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-white/80 hover:bg-white/10 hover:text-white font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Pagos y caja</span>
+          </a>
+
+          <a href="#planes" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-white/80 hover:bg-white/10 hover:text-white font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sell</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Planes</span>
+          </a>
+
+          <a href="#equipo" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-white/80 hover:bg-white/10 hover:text-white font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Equipo</span>
+          </a>
+
+          <a href="#retencion" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-white text-primary font-label transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Retención</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs bg-warning-container text-on-warning-container font-label rounded-full tabular-nums">
+              <span data-design-text-token="label-sm" class="text-label-sm">19</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-white/15">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center font-title text-title-sm">
+            <span data-design-text-token="title-sm">LG</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-white">Luciano Gómez</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-glass-muted">Dueño · Sede Palermo</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="glass border-b border-white/15 px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="open-sidebar-btn" type="button" aria-label="Abrir menú" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-white/20 bg-white/10 text-white placeholder:text-white/60 hover:bg-white/10">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-white">Retención</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-glass-muted">19 socios en riesgo por inactividad (10+ días sin asistir) o cuota vencida</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+
+        <!-- At-risk Members Table -->
+        <section class="glass rounded-3xl overflow-hidden shadow-sm">
+          <div class="p-gutter-md border-b border-white/15 flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-white/15 text-white font-label text-label-md">
+                <span data-design-text-token="label-md">Todos (19)</span>
+              </button>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface border border-white/15 text-white/80 hover:bg-white/10 hover:text-white font-label text-label-md">
+                <span data-design-text-token="label-md">10+ días sin venir (12)</span>
+              </button>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface border border-white/15 text-white/80 hover:bg-white/10 hover:text-white font-label text-label-md">
+                <span data-design-text-token="label-md">Deudores (7)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-white/10 border-b border-white/15">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm text-left">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-glass-muted uppercase tracking-wide">Socio</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-left">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-glass-muted uppercase tracking-wide">Días sin asistir</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-left">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-glass-muted uppercase tracking-wide">Estado de cuota</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-left">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-glass-muted uppercase tracking-wide">Profe</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm text-right">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-glass-muted uppercase tracking-wide">Contacto</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/15">
+                <tr class="hover:bg-white/10 transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-white">Valentina Morales</span>
+                      <span data-design-text-token="body-sm" class="text-body-sm text-glass-muted tabular-nums">Última visita: 14/12/2026</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md tabular-nums">
+                    <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-error-container">13 días</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs bg-error-container text-on-error-container font-label px-gutter-sm py-gutter-xs rounded-full whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-error" aria-hidden="true"></span>
+                      <span data-design-text-token="label-md" class="text-label-md">Deudor</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="body-md" class="text-body-md text-glass-muted">Nicolás Paz</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-right">
+                    <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-max inline-flex items-center justify-center gap-gutter-xs bg-white hover:bg-white/90 text-primary font-label px-gutter-md py-gutter-sm rounded-full transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                      <span data-design-text-token="label-lg" class="text-label-lg">Escribir por WhatsApp</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-white/10 transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-white">Mateo Ferreyra</span>
+                      <span data-design-text-token="body-sm" class="text-body-sm text-glass-muted tabular-nums">Última visita: 11/12/2026</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md tabular-nums">
+                    <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-warning-container">16 días</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs bg-warning-container text-on-warning-container font-label px-gutter-sm py-gutter-xs rounded-full whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                      <span data-design-text-token="label-md" class="text-label-md">Por vencer</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="body-md" class="text-body-md text-glass-muted">Sofía Herrera</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-right">
+                    <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-max inline-flex items-center justify-center gap-gutter-xs bg-white hover:bg-white/90 text-primary font-label px-gutter-md py-gutter-sm rounded-full transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                      <span data-design-text-token="label-lg" class="text-label-lg">Escribir por WhatsApp</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-white/10 transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-white">Agustina López</span>
+                      <span data-design-text-token="body-sm" class="text-body-sm text-glass-muted tabular-nums">Última visita: 15/12/2026</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md tabular-nums">
+                    <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-warning-container">12 días</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs bg-success-container text-on-success-container font-label px-gutter-sm py-gutter-xs rounded-full whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                      <span data-design-text-token="label-md" class="text-label-md">Al día</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="body-md" class="text-body-md text-glass-muted">Nicolás Paz</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-right">
+                    <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-max inline-flex items-center justify-center gap-gutter-xs bg-white hover:bg-white/90 text-primary font-label px-gutter-md py-gutter-sm rounded-full transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                      <span data-design-text-token="label-lg" class="text-label-lg">Escribir por WhatsApp</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-white/10 transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-white">Ramiro Quiroga</span>
+                      <span data-design-text-token="body-sm" class="text-body-sm text-glass-muted tabular-nums">Última visita: 09/12/2026</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md tabular-nums">
+                    <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-error-container">18 días</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs bg-error-container text-on-error-container font-label px-gutter-sm py-gutter-xs rounded-full whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-error" aria-hidden="true"></span>
+                      <span data-design-text-token="label-md" class="text-label-md">Deudor</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="body-md" class="text-body-md text-glass-muted">Sin asignar</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-right">
+                    <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-max inline-flex items-center justify-center gap-gutter-xs bg-white hover:bg-white/90 text-primary font-label px-gutter-md py-gutter-sm rounded-full transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                      <span data-design-text-token="label-lg" class="text-label-lg">Escribir por WhatsApp</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+      function openSidebar() { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; }
+      function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+    })();
+  </script>
+
+
+</body></html>
